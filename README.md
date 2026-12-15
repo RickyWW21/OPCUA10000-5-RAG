@@ -160,3 +160,7 @@ python tools/check_wiki.py
 npm --prefix web run build
 npm --prefix web run lint
 ```
+
+### 离线回归验收
+
+运行 `python tools/verify.py --quick` 验证核心模块和检索，--evaluation 单独比较基线，--full 增加全套 Python 测试和 Wiki 校验。详见 [评测说明](docs/rag-evaluation-baseline.md)。

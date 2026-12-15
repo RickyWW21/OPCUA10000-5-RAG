@@ -45,7 +45,7 @@ class TuiRagTests(unittest.TestCase):
 
     def test_search_input_and_options_use_separate_rows(self) -> None:
         async def check_layout() -> None:
-            root = make_root()
+            root = make_root(self)
             app = tui.KnowledgeBaseTUI(root)
             async with app.run_test(size=(120, 40)) as pilot:
                 await pilot.pause()
