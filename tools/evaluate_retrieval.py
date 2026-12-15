@@ -270,6 +270,26 @@ def _mean(values: list[float]) -> float:
     return sum(values) / len(values) if values else 0.0
 
 
+def compare_reports(before: dict, after: dict) -> dict:
+    """Reject incomparable runs and expose individual losses even when averages improve."""
+    for key in ("fixture", "source"):
+        digest = before["provenance"][key].get("sha256")
+        if not digest or digest != after["provenance"][key].get("sha256"):
+            raise ValueError(f"{key} SHA256 mismatch")
+    if before["provenance"]["retrieval"] != after["provenance"]["retrieval"]:
+        raise ValueError("retrieval parameters differ")
+    changes = {"gains": [], "losses": []}
+    for old, new in zip(before["results"], after["results"], strict=True):
+        if old["question"] != new["question"] or old["expected_ids"] != new["expected_ids"]:
+            raise ValueError("baseline questions or expected IDs differ")
+        for metric in ("hit_at_1", "hit_at_3", "recall_at_1", "recall_at_3", "mrr"):
+            if old[metric] != new[metric]:
+                key = "gains" if new[metric] > old[metric] else "losses"
+                changes[key].append({"question": new["question"], "metric": metric,
+                                     "before": old[metric], "after": new[metric]})
+    return changes
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Evaluate OPC UA 10000-5 Part 5 retrieval.")
     parser.add_argument("--root", default=str(ROOT), help="Knowledge base project root.")
@@ -279,6 +299,7 @@ def main() -> None:
         help="JSON evaluation fixture.",
     )
     parser.add_argument("--top-k", type=int, default=3)
+    parser.add_argument("--baseline", type=Path, help="Fail on per-case metric losses")
     args = parser.parse_args()
     try:
         report = evaluate(
@@ -286,10 +307,15 @@ def main() -> None:
             args.fixture,
             top_k=args.top_k,
         )
-    except (OSError, ValueError) as exc:
+        if args.baseline:
+            previous = json.loads(args.baseline.read_text(encoding="utf-8-sig"))
+            report["comparison"] = compare_reports(previous, report)
+    except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
         print(f"错误: {exc}", file=sys.stderr)
         raise SystemExit(1) from exc
     print(json.dumps(report, ensure_ascii=False, indent=2))
+    if args.baseline and report["comparison"]["losses"]:
+        raise SystemExit(2)
 
 
 if __name__ == "__main__":
