@@ -11,7 +11,9 @@ from typing import Any
 
 from .graph import build_knowledge_graph
 
+_ENTITY_ALIASES = {"服务器状态数据类型": "ServerStatusDataType", "构建信息": "BuildInfo"}
 _QUERY_ALIASES = {
+    **_ENTITY_ALIASES,
     "命名空间": "NamespaceArray namespace",
     "会话": "Session",
     "缓存": "cache",
@@ -220,7 +222,18 @@ class KnowledgeBase:
         if entity:
             results.append(_entity_result(entity))
 
-        for token in _candidate_tokens(query):
+        # Match multiple named structure fields even when the entity name is absent.
+        words = set(re.findall(r"[a-zA-Z_]\w*", query.casefold(), re.ASCII))
+        if len(words) >= 2 and not entity:
+            for item in self._load_entities().values():
+                if item.get("kind") != "DataType" or not item.get("fields"):
+                    continue
+                names = {field["name"].casefold() for field in item["fields"] if field.get("name")}
+                if len(names & words) >= 2:
+                    results.append(_entity_result(item))
+
+        aliases = [name for phrase, name in _ENTITY_ALIASES.items() if phrase in query]
+        for token in [*aliases, *_candidate_tokens(query)]:
             entity = self.get_entity(token)
             if entity and all(r.get("id") != entity["id"] for r in results):
                 results.append(_entity_result(entity))

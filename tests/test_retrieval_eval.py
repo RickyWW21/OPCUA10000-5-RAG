@@ -5,7 +5,7 @@ from pathlib import Path
 from unittest.mock import Mock, patch
 
 from tests.helpers import write_knowledge_base
-from tools.evaluate_retrieval import evaluate
+from tools.evaluate_retrieval import compare_reports, evaluate
 
 
 def _write_manifest(root: Path, sha256: str = "abc") -> None:
@@ -22,6 +22,18 @@ def _write_fixture(root: Path, cases: list[dict]) -> Path:
 
 
 class RetrievalEvaluationTests(unittest.TestCase):
+    def test_per_case_losses_and_incompatible_source(self):
+        from copy import deepcopy
+        baseline = json.loads((Path(__file__).resolve().parents[1] / "evaluations/part5-fts.json").read_text(encoding="utf8"))
+        current = deepcopy(baseline)
+        baseline["results"][0]["hit_at_1"] = 1
+        current["results"][0]["hit_at_1"] = 0
+        self.assertEqual(compare_reports(baseline, current)["losses"][0]["metric"], "hit_at_1")
+        current["provenance"]["source"]["sha256"] = "other"
+        with self.assertRaises(ValueError):
+            compare_reports(baseline, current)
+
+
     def test_evaluate_reports_recall_at_one_and_three(self):
         with tempfile.TemporaryDirectory() as directory:
             fixture = Path(directory) / "eval.json"
