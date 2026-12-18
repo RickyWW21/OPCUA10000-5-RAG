@@ -75,7 +75,6 @@ def build(
         _write_jsonl(kb_dir / "chunks.jsonl", chunks)
         _write_text(kb_dir / "aliases.json", json.dumps(aliases, ensure_ascii=False, indent=2), "write aliases artifact")
         _build_fts(indexes_dir / "fts.sqlite", chapters, tables, entities, chunks)
-        _write_readme(stage_root, metadata, len(chapters), len(tables), len(entities), len(relationships))
         _publish_generated_artifacts(
             stage_root,
             root,
@@ -112,7 +111,6 @@ def _generated_artifact_paths(
         Path("kb") / "chunks.jsonl",
         Path("kb") / "aliases.json",
         Path("indexes") / "fts.sqlite",
-        Path("README.md"),
     )
     return ((Path("source") / source_name,) if include_source else ()) + artifacts
 
@@ -130,7 +128,6 @@ def _preflight_generated_targets(root: Path, source: Path) -> None:
         Path("kb") / "chunks.jsonl": "write JSONL",
         Path("kb") / "aliases.json": "write aliases artifact",
         Path("indexes") / "fts.sqlite": "prepare FTS index",
-        Path("README.md"): "write README",
     }
     for relative_path, action in actions.items():
         target = root / relative_path
@@ -556,92 +553,6 @@ def _write_fts_rows(connection: sqlite3.Connection, path: Path, rows: list[tuple
         connection.commit()
     except (OSError, sqlite3.Error) as exc:
         raise OSError(f"Unable to write FTS index at {path}") from exc
-
-
-def _write_readme(root: Path, metadata: dict[str, Any], chapters: int, tables: int, entities: int, relationships: int) -> None:
-    """Regenerate the project README with source metadata and usage examples."""
-
-    readme = f"""# OPC UA 10000-5 结构化实体知识库
-
-数据源：`{metadata['source_path']}`
-
-版本：{metadata['version']}
-
-发布时间：{metadata['published']}
-
-## 统计
-
-- Chapters: {chapters}
-- Tables: {tables}
-- Entities: {entities}
-- Relationships: {relationships}
-
-## 常用命令
-
-```powershell
-python help.py
-python tools/help.py
-python tools/query_kb.py "ServerType 包含哪些组件？" --top-k 8
-python tools/inspect_entity.py ServerType
-python tools/trace_entity.py ServerType --relation HAS_COMPONENT --depth 1
-python tools/demo_graph.py
-python tools/graph_kb.py --format html --output exports/knowledge_graph.html
-```
-
-## Help / 帮助菜单
-
-运行统一帮助菜单查看所有可用功能、示例命令、Python API 和关系过滤器：
-
-```powershell
-python help.py
-python tools/help.py
-```
-
-每个 CLI 也支持 `--help`：
-
-```powershell
-python tools/build_kb.py --help
-python tools/query_kb.py --help
-python tools/inspect_entity.py --help
-python tools/trace_entity.py --help
-python tools/demo_graph.py --help
-python tools/graph_kb.py --help
-```
-
-## 功能概览
-
-- 构建知识库：从 OPC UA 10000-5 Markdown 源文件生成结构化 JSONL 和 FTS5 索引。
-- 查询知识库：支持实体名、自然语言、章节号、表格号检索。
-- 查看实体：输出实体卡片，包括章节、表格、属性、组件、字段、枚举值和中英摘要。
-- 追踪关系：按 `HAS_COMPONENT`、`HAS_PROPERTY`、`USES_DATATYPE` 等关系过滤实体图。
-- 设计知识图谱：生成 JSON 或离线 HTML，显示实体之间的关系类型和关联度权重。
-- Python API：通过 `from opcua_kb import KnowledgeBase` 在本地脚本中调用。
-
-## 知识图谱
-
-生成全局知识图谱：
-
-```powershell
-python tools/demo_graph.py
-python tools/graph_kb.py --format html --output exports/knowledge_graph.html
-python tools/graph_kb.py --format json --output exports/knowledge_graph.json
-```
-
-围绕某个实体生成局部图谱：
-
-```powershell
-python tools/graph_kb.py --focus ServerType --depth 2 --format html --output exports/server_type_graph.html
-```
-
-只查看指定关系：
-
-```powershell
-python tools/graph_kb.py --relation HAS_COMPONENT,USES_DATATYPE --min-weight 3 --format json
-```
-
-图谱中的节点代表实体，边代表实体之间的关系。边的 `weight` 是聚合后的关联度，数值越大表示两个实体之间通过更多或更强的关系连接。
-"""
-    _write_text(root / "README.md", readme, "write README")
 
 
 def _write_jsonl(path: Path, items: list[dict[str, Any]]) -> None:

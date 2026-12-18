@@ -49,10 +49,6 @@ Main commands / 主要命令
       Generate an offline HTML knowledge graph. Edge weight means aggregated relationship strength.
       生成离线 HTML 知识图谱；边权重表示聚合后的关联强度。
 
-  python tools/demo_graph.py
-      Run a small ServerType graph demo and print the strongest related nodes and edges.
-      运行一个 ServerType 图谱演示，并打印最强关联节点和边。
-
 Common query examples / 常用查询示例
   python tools/query_kb.py "ServerType components" --top-k 5
   python tools/query_kb.py "BuildInfo 字段" --top-k 5
@@ -73,8 +69,6 @@ Relationship examples / 关系追踪示例
   python tools/trace_entity.py BuildInfo --depth 1
 
 Knowledge graph examples / 知识图谱示例
-  python tools/demo_graph.py
-  python tools/demo_graph.py --focus BuildInfo --depth 2 --open
   python tools/graph_kb.py --format html --output exports/knowledge_graph.html
   python tools/graph_kb.py --format json --output exports/knowledge_graph.json
   python tools/graph_kb.py --focus ServerType --depth 2 --format html --output exports/server_type_graph.html
@@ -119,8 +113,8 @@ Notes / 注意事项
     实体名保留 OPC UA 英文标识符。
   - CLI output uses Chinese labels with English technical identifiers.
     CLI 输出使用中文标签并保留英文技术标识符。
-  - Rebuilding rewrites README.md, kb/*.jsonl, indexes/fts.sqlite and source/source_manifest.json.
-    重新构建会覆盖 README.md、kb/*.jsonl、indexes/fts.sqlite 和 source/source_manifest.json。
+  - Rebuilding rewrites kb/*.jsonl, indexes/fts.sqlite and source/source_manifest.json.
+    重新构建会覆盖 kb/*.jsonl、indexes/fts.sqlite 和 source/source_manifest.json。
   - RAG retrieval uses exact-match and SQLite FTS5 over Part 5 specification records only.
     RAG 检索仅基于 Part 5 规范记录执行精确匹配与 SQLite FTS5 全文检索。
 
@@ -134,11 +128,6 @@ Entry points / 入口方式
 
     python tools/evaluate_retrieval.py
         Report hit@1, hit@3, recall@1, recall@3, MRR and latency_ms on the Part 5 retrieval fixture.
-
-  TUI (tui.py) / 终端交互界面:
-    python -m pip install -r requirements-tui.txt
-    python tui.py
-        Start the Textual TUI for search, entity inspection, relationship tracing, RAG Q&A and graph export.
 
   Web Console (api_server.py + web/) / Web 控制台:
     python -m pip install -r requirements-api.txt

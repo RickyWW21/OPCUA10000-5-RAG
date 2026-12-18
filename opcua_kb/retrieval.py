@@ -26,7 +26,6 @@ class RetrievedRecord:
     doc: str = "OPC-10000-5"
     evidence: str | None = None
     provenance: dict[str, Any] | None = None
-    source_records: tuple[RetrievedRecord, ...] = ()
 
 
 class Part5Retriever:

@@ -124,15 +124,14 @@ def create_server(root: Path, *, online: bool = False) -> Server:
         citations, refs = [], {}
         for citation in result["citations"]:
             source = citation.get("source") or {}
-            legacy = source.get("kind") == "legacy_wiki"
-            path = source.get("spec_path" if legacy else "path")
-            digest = source.get("spec_sha256") if legacy else manifest.get("sha256")
+            path = source.get("path")
+            digest = manifest.get("sha256")
             version = source.get("version")
             for location in source.get("locations") or [{}]:
                 start, end = location.get("start_line"), location.get("end_line")
                 idx = len(citations)
                 if (
-                    source.get("kind") in {"spec", "legacy_wiki"}
+                    source.get("kind") == "spec"
                     and version == manifest.get("version")
                     and path and isinstance(digest, str) and re.fullmatch(r"[0-9a-fA-F]{64}", digest)
                     and isinstance(start, int) and isinstance(end, int) and 1 <= start <= end

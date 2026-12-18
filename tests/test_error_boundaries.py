@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import ast
 from pathlib import Path
 import sqlite3
 import subprocess
@@ -22,75 +21,12 @@ from opcua_kb.builder import (
     _write_jsonl,
     build,
 )
-from opcua_kb.errors import format_action_error
 from opcua_kb.graph import write_graph_html, write_graph_json
 from tests.helpers import write_knowledge_base
 
 
-def _tui_handler_error_boundaries() -> dict[str, ast.Try]:
-    """Return the narrow KB error boundary for each affected TUI handler."""
-
-    path = Path(__file__).resolve().parents[1] / "tools" / "tui.py"
-    module = ast.parse(path.read_text(encoding="utf-8"))
-    app = next(node for node in module.body if isinstance(node, ast.ClassDef) and node.name == "KnowledgeBaseTUI")
-    boundaries: dict[str, ast.Try] = {}
-    for method in app.body:
-        if not isinstance(method, ast.FunctionDef) or method.name not in {
-            "_search",
-            "_show_entity",
-            "_show_relations",
-            "_show_chapter",
-            "_show_table",
-        }:
-            continue
-        boundary = next((node for node in ast.walk(method) if isinstance(node, ast.Try)), None)
-        if boundary is not None:
-            boundaries[method.name] = boundary
-    return boundaries
-
-
 class ErrorBoundaryTests(unittest.TestCase):
     """Verify callers receive actionable errors without hiding root causes."""
-
-    def test_tui_action_error_includes_action_and_original_error(self) -> None:
-        self.assertEqual(
-            "行动失败：搜索：indexes/fts.sqlite: read failed",
-            format_action_error("搜索", OSError("indexes/fts.sqlite: read failed")),
-        )
-
-    def test_tui_handlers_limit_error_boundaries_to_knowledge_base_calls(self) -> None:
-        boundaries = _tui_handler_error_boundaries()
-
-        self.assertEqual(
-            {"_search", "_show_entity", "_show_relations", "_show_chapter", "_show_table"},
-            set(boundaries),
-        )
-        for handler, boundary in boundaries.items():
-            with self.subTest(handler=handler):
-                caught = {
-                    exception.id
-                    for clause in boundary.handlers
-                    if isinstance(clause.type, ast.Tuple)
-                    for exception in clause.type.elts
-                    if isinstance(exception, ast.Name)
-                }
-                self.assertEqual({"OSError", "ValueError"}, caught)
-                calls = [
-                    node
-                    for node in ast.walk(ast.Module(body=boundary.body, type_ignores=[]))
-                    if isinstance(node, ast.Call)
-                ]
-                self.assertEqual(1, len(calls))
-                self.assertIsInstance(calls[0].func, ast.Attribute)
-                if handler == "_search":
-                    self.assertIsInstance(calls[0].func.value, ast.Name)
-                    self.assertEqual("pipeline", calls[0].func.value.id)
-                    self.assertEqual("ask", calls[0].func.attr)
-                else:
-                    self.assertIsInstance(calls[0].func.value, ast.Attribute)
-                    self.assertIsInstance(calls[0].func.value.value, ast.Name)
-                    self.assertEqual("self", calls[0].func.value.value.id)
-                    self.assertEqual("kb", calls[0].func.value.attr)
 
     def test_invalid_aliases_json_identifies_artifact_and_preserves_decode_cause(self) -> None:
         with TemporaryDirectory() as temporary_directory:
@@ -355,22 +291,6 @@ class ErrorBoundaryTests(unittest.TestCase):
 
             self.assertIsNone(raised.exception.__cause__)
 
-    def test_build_blocked_readme_identifies_write_operation_and_path(self) -> None:
-        with TemporaryDirectory() as temporary_directory:
-            temporary = Path(temporary_directory)
-            root = temporary / "output"
-            source = temporary / "source.md"
-            source.write_text("1 Introduction\n", encoding="utf-8")
-            readme_path = root / "README.md"
-            readme_path.mkdir(parents=True)
-
-            with self.assertRaises(OSError) as raised:
-                build(root, source)
-
-            self.assertIn(str(readme_path), str(raised.exception))
-            self.assertIn("write readme", str(raised.exception).lower())
-            self.assertIsInstance(raised.exception.__cause__, OSError)
-
     def test_build_rejects_source_manifest_filename_without_changing_root(self) -> None:
         with TemporaryDirectory() as temporary_directory:
             temporary = Path(temporary_directory)
@@ -399,7 +319,7 @@ class ErrorBoundaryTests(unittest.TestCase):
             fts = (root / "indexes" / "fts.sqlite").read_bytes()
 
             source.write_text("1 Rebuilt\n", encoding="utf-8")
-            with patch("opcua_kb.builder._write_readme", side_effect=OSError("README failure")):
+            with patch("opcua_kb.builder._build_fts", side_effect=OSError("FTS failure")):
                 with self.assertRaises(OSError):
                     build(root, source, rebuild=True)
 
@@ -571,7 +491,6 @@ class CliErrorBoundaryTests(unittest.TestCase):
                 "inspect_entity.py": ["ServerType"],
                 "trace_entity.py": ["ServerType"],
                 "graph_kb.py": ["--format", "json"],
-                "demo_graph.py": [],
             }
 
             for script, arguments in commands.items():
@@ -579,7 +498,7 @@ class CliErrorBoundaryTests(unittest.TestCase):
                     root = Path(temporary_directory) / script
                     write_knowledge_base(root)
                     artifact = root / "kb" / (
-                        "relationships.jsonl" if script in {"graph_kb.py", "demo_graph.py"} else "aliases.json"
+                        "relationships.jsonl" if script == "graph_kb.py" else "aliases.json"
                     )
                     artifact.unlink()
                     artifact.mkdir()
@@ -665,7 +584,6 @@ class CliErrorBoundaryTests(unittest.TestCase):
                 "inspect_entity.py": (["ServerType", "--root", str(root)], "ServerType"),
                 "trace_entity.py": (["ServerType", "--root", str(root)], "HAS_COMPONENT"),
                 "graph_kb.py": (["--format", "json", "--root", str(root)], "Graph written:"),
-                "demo_graph.py": (["--root", str(root)], "Knowledge Graph Demo"),
             }
 
             for script, (arguments, expected_output) in commands.items():
@@ -697,7 +615,7 @@ class CliErrorBoundaryTests(unittest.TestCase):
             self.assertEqual("", result.stderr)
 
     def test_cli_help_remains_argparse_success(self) -> None:
-        for script in ("query_kb.py", "inspect_entity.py", "trace_entity.py", "graph_kb.py", "demo_graph.py", "build_kb.py"):
+        for script in ("query_kb.py", "inspect_entity.py", "trace_entity.py", "graph_kb.py", "build_kb.py"):
             with self.subTest(script=script):
                 result = self._run(script, "--help")
 

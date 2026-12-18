@@ -63,6 +63,24 @@ class RAGAnswer:
     citations: list[dict[str, Any]]
     retrieved: list[dict[str, Any]]
     error: str | None = None
+    status: str = "ANSWERABLE"
+
+
+def _question_limit(question: str) -> RAGAnswer | None:
+    # Only intercept clear cases. Unrecognized questions still go through retrieval.
+    text = question.strip()
+    if len(set(re.findall(r"(?<![\d.])\d+\.\d{2}\.\d{2}(?!\d|\.\d)", text))) > 1 and re.search(
+            r"compar|differ|changes?|versus|\bvs\b|对比|比较|变化|差异", text, re.I):
+        return RAGAnswer("证据不足。当前知识库仅有一个版本，请提供另一版规范或官方变更记录。",
+                         "offline", [], [], status="INSUFFICIENT_EVIDENCE")
+    if re.search(r"[a-z][A-Z]", text) or re.search(
+            r"\b(?:opc|server|node|namespace|subscription|attribute|session)\b|(?:table|section|表|章节)\s*\d|节点|服务器|会话|数据类型|命名空间", text, re.I):
+        return None
+    if re.search(r"^(?:它的|这个字段|该字段|上述|此处)|\b(?:is|does|defines?|has) (?:it|its|that|this)\b", text, re.I) and len(text) < 60:
+        return RAGAnswer("请补充所指的实体、字段或章节。", "offline", [], [], status="NEEDS_CONTEXT")
+    if re.search(r"天气|航班|电影|写.{0,16}诗|\b(weather|sports?|fifa|olympic|recipe|bake|capital of|moons?|flights?)\b", text, re.I):
+        return RAGAnswer("问题超出 OPC UA Part 5 的规范范围。", "offline", [], [], status="OUT_OF_SCOPE")
+    return None
 
 
 class RAGPipeline:
@@ -71,8 +89,11 @@ class RAGPipeline:
         retriever: Part5Retriever,
         chat_model: ChatModel | None = None,
         *,
-        max_context_chars: int = 12000,
+        max_context_chars: int | None = None,
     ) -> None:
+        if max_context_chars is None:
+            # Offline evidence can include long definition tables without using model tokens.
+            max_context_chars = 32000 if chat_model is None else 12000
         if max_context_chars <= 0:
             raise ValueError("max_context_chars must be positive")
         self.retriever = retriever
@@ -86,9 +107,12 @@ class RAGPipeline:
             raise ValueError("top_k must be positive")
         if relationship_depth < 0:
             raise ValueError("relationship_depth must be non-negative")
+        limit = _question_limit(question)
+        if limit:
+            return limit
         records = self.retriever.retrieve(question, top_k=top_k, relationship_depth=relationship_depth)
         if not records:
-            return RAGAnswer("未找到相关 Part 5 证据。", "offline", [], [])
+            return RAGAnswer("未找到相关 Part 5 证据。", "offline", [], [], status="INSUFFICIENT_EVIDENCE")
 
         selected, omitted = self._select_units(records)
         if not selected:
@@ -97,7 +121,7 @@ class RAGPipeline:
                 "offline",
                 [],
                 [],
-                self._no_fit_error(omitted),
+                self._no_fit_error(omitted), status="INSUFFICIENT_EVIDENCE",
             )
 
         retrieved, citations = self._serialize(selected)

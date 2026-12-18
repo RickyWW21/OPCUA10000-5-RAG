@@ -131,7 +131,7 @@ class RetrievalTests(unittest.TestCase):
             all(
                 record.type != "wiki"
                 and not hasattr(record, "companion_sources")
-                and not record.source_records
+                and not hasattr(record, "source_records")
                 for record in records
             )
         )

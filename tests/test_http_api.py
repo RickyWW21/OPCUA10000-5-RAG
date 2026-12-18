@@ -159,49 +159,15 @@ class HttpApiTests(unittest.TestCase):
             ),
             encoding="utf-8",
         )
-
-        created = self.client.post("/api/v1/conversations", json={"title": "Bound legacy wiki"})
-        self.assertIn(created.status_code, (200, 201))
-        conversation_id = created.json()["id"]
-        session_id, _, _ = self.app.state.sessions.get_or_create_session(
-            self.client.cookies["rag_session"]
-        )
-        self.app.state.sessions.append_message(
-            session_id,
-            conversation_id,
-            role="assistant",
-            content="Historical note [W1].",
-            mode="offline",
-            retrieval_mode="fts",
-            citations=[
-                {
-                    "label": "[W1]",
-                    "title": "ServerType Wiki",
-                    "id": "wiki:servertype",
-                    "source": {
-                        "kind": "wiki",
-                        "path": "wiki/entities/servertype.md",
-                        "version": "1.05.06",
-                        "locations": [{"section": "6.3.1", "start_line": 6, "end_line": 12}],
-                    },
-                }
-            ],
-            retrieved=[],
-        )
-
-        loaded = self.client.get(f"/api/v1/conversations/{conversation_id}")
-        self.assertEqual(200, loaded.status_code)
-        legacy_source = loaded.json()["messages"][-1]["citations"][0]["source"]
-        self.assertEqual("source/OPC-10000-5-v1.05.06.md", legacy_source["spec_path"])
-        self.assertEqual(original_sha256, legacy_source["spec_sha256"])
+        spec_path = "source/OPC-10000-5-v1.05.06.md"
 
         valid_bound = self.client.get(
             "/api/v1/content",
             params={
-                "path": legacy_source["spec_path"],
+                "path": spec_path,
                 "start_line": 6,
                 "end_line": 12,
-                "sha256": legacy_source["spec_sha256"],
+                "sha256": original_sha256,
             },
         )
         self.assertEqual(200, valid_bound.status_code)
@@ -225,10 +191,10 @@ class HttpApiTests(unittest.TestCase):
         stale_bound = self.client.get(
             "/api/v1/content",
             params={
-                "path": legacy_source["spec_path"],
+                "path": spec_path,
                 "start_line": 6,
                 "end_line": 12,
-                "sha256": legacy_source["spec_sha256"],
+                "sha256": original_sha256,
             },
         )
         self.assertEqual(409, stale_bound.status_code)
@@ -237,80 +203,13 @@ class HttpApiTests(unittest.TestCase):
         unbound = self.client.get(
             "/api/v1/content",
             params={
-                "path": legacy_source["spec_path"],
+                "path": spec_path,
                 "start_line": 6,
                 "end_line": 12,
             },
         )
         self.assertEqual(200, unbound.status_code)
         self.assertEqual("\n".join(replaced_lines[5:12]), unbound.json()["content"])
-
-    def test_get_conversation_handles_legacy_wiki_messages(self) -> None:
-        created = self.client.post("/api/v1/conversations", json={"title": "Legacy wiki"})
-        self.assertEqual(201 if created.status_code == 201 else 200, created.status_code)
-        conversation_id = created.json()["id"]
-        session_id, _, _ = self.app.state.sessions.get_or_create_session(
-            self.client.cookies["rag_session"]
-        )
-        self.app.state.sessions.append_message(
-            session_id,
-            conversation_id,
-            role="assistant",
-            content="Legacy answer with [W1] and [E1].",
-            mode="offline",
-            retrieval_mode="fts",
-            citations=[
-                {
-                    "label": "[W1]",
-                    "title": "ServerType Wiki",
-                    "id": "wiki:servertype",
-                    "source": {
-                        "kind": "wiki",
-                        "path": "wiki/entities/servertype.md",
-                        "version": "1.05.06",
-                        "status": "draft",
-                        "locations": [],
-                    },
-                },
-                {
-                    "label": "[E1]",
-                    "title": "ServerType",
-                    "id": "ObjectType:ServerType",
-                },
-            ],
-            retrieved=[
-                {
-                    "id": "wiki:servertype",
-                    "type": "wiki",
-                    "title": "ServerType Wiki",
-                    "snippet": "Legacy wiki draft.",
-                    "label": "[W1]",
-                    "source": {
-                        "kind": "wiki",
-                        "path": "wiki/entities/servertype.md",
-                        "version": "1.05.06",
-                        "status": "draft",
-                        "locations": [],
-                    },
-                }
-            ],
-        )
-
-        loaded = self.client.get(f"/api/v1/conversations/{conversation_id}")
-        self.assertEqual(200, loaded.status_code)
-        message = loaded.json()["messages"][-1]
-        for citation in message["citations"]:
-            source = citation.get("source")
-            if source is not None:
-                self.assertNotEqual("wiki", source.get("kind"))
-        for item in message["retrieved"]:
-            source = item.get("source")
-            if source is not None:
-                self.assertNotEqual("wiki", source.get("kind"))
-        wiki_citation = next(c for c in message["citations"] if c["label"] == "[W1]")
-        self.assertEqual("legacy_wiki", wiki_citation["source"]["kind"])
-        self.assertEqual("draft", wiki_citation["source"]["status"])
-        self.assertEqual("wiki/entities/servertype.md", wiki_citation["source"]["path"])
 
     def test_fts_mode_is_available_without_loading_embedding_model(self) -> None:
         response = self.client.post(
