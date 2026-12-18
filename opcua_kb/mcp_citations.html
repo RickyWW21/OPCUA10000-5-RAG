@@ -40,7 +40,7 @@
       const ref = refs?.[source.id];
       const label = [source.label, source.title].filter(Boolean).join(" ");
       const location = [
-        source.kind === "legacy_wiki" ? "Wiki \u5386\u53f2\u5f15\u7528" : "\u89c4\u8303\u539f\u6587",
+        "\u89c4\u8303\u539f\u6587",
         source.version, source.section,
         source.start_line && `L${source.start_line}\u2013${source.end_line}`,
       ].filter(Boolean).join(" \u00b7 ");

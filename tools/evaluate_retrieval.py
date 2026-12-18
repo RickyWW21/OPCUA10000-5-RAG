@@ -17,7 +17,7 @@ if str(ROOT) not in sys.path:
 from opcua_kb.rag import create_retriever
 
 POSITIVE = "positive"
-DIAGNOSTIC_CATEGORIES = ("out_of_scope", "context_dependent")
+DIAGNOSTIC_CATEGORIES = ("out_of_scope", "context_dependent", "insufficient_evidence")
 CATEGORIES = (POSITIVE, *DIAGNOSTIC_CATEGORIES)
 
 
@@ -104,7 +104,7 @@ def evaluate(
                 "recall_at_3": "unique expected ids matched in first 3 / unique expected ids",
                 "mrr": "reciprocal rank of the first matched expected id",
                 "latency_ms": "mean retrieval latency over positive cases",
-                "aggregates": "positive cases only; out_of_scope and context_dependent diagnostics are excluded",
+                "aggregates": "positive cases only; diagnostics are excluded",
             },
         },
     }
@@ -276,6 +276,8 @@ def compare_reports(before: dict, after: dict) -> dict:
         digest = before["provenance"][key].get("sha256")
         if not digest or digest != after["provenance"][key].get("sha256"):
             raise ValueError(f"{key} SHA256 mismatch")
+    if before["provenance"]["source"].get("version") != after["provenance"]["source"].get("version"):
+        raise ValueError("specification version mismatch")
     if before["provenance"]["retrieval"] != after["provenance"]["retrieval"]:
         raise ValueError("retrieval parameters differ")
     changes = {"gains": [], "losses": []}
@@ -290,6 +292,46 @@ def compare_reports(before: dict, after: dict) -> dict:
     return changes
 
 
+def audit_answers(root, fixture, top_k=3):
+    """Check offline question handling and the actual source ranges behind citations."""
+    from opcua_kb.rag import RAGPipeline
+    from opcua_kb.source_view import SourceView
+
+    source = _source_provenance(root)
+    if not source.get("sha256") or not source.get("version") or source.get("doc") != "OPC-10000-5":
+        raise ValueError("missing Part 5 source version or fingerprint")
+    retriever = create_retriever(root)
+    view = SourceView(root, retriever.knowledge_base)
+    pipeline = RAGPipeline(retriever)
+    cases, _ = _load_fixture(fixture, default_top_k=top_k)
+    statuses = {"positive": "ANSWERABLE", "insufficient_evidence": "INSUFFICIENT_EVIDENCE",
+                "context_dependent": "NEEDS_CONTEXT", "out_of_scope": "OUT_OF_SCOPE"}
+    failures = []
+    checked = 0
+    for case in cases:
+        question = case["question"]
+        answer = pipeline.ask(question, top_k=case["top_k"], relationship_depth=case["relationship_depth"])
+        if answer.status != statuses[case["category"]]:
+            failures.append([question, answer.status])
+        expected = set(case["expected_ids"])
+        actual = {c["id"] for c in answer.citations}
+        if expected - actual or (not expected and actual):
+            failures.append([question, "citation mismatch", sorted(expected - actual or actual)])
+        for citation in answer.citations:
+            ref = view.source_for_citation(citation)
+            if (not ref or not ref["locations"] or ref["version"] != source["version"]
+                    or citation["label"] not in answer.answer):
+                failures.append([question, "invalid citation", citation["id"]])
+                continue
+            for span in ref["locations"]:
+                excerpt = view.content(ref["path"], start_line=span["start_line"],
+                                       end_line=span["end_line"], sha256=source["sha256"])
+                if not excerpt["content"].strip():
+                    failures.append([question, "empty source", citation["id"]])
+            checked += 1
+    return {"cases": len(cases), "citations": checked, "max_context_chars": pipeline.max_context_chars, "failures": failures}
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Evaluate OPC UA 10000-5 Part 5 retrieval.")
     parser.add_argument("--root", default=str(ROOT), help="Knowledge base project root.")
@@ -299,6 +341,7 @@ def main() -> None:
         help="JSON evaluation fixture.",
     )
     parser.add_argument("--top-k", type=int, default=3)
+    parser.add_argument("--audit-answers", action="store_true", help="Validate offline answers and citation ranges")
     parser.add_argument("--baseline", type=Path, help="Fail on per-case metric losses")
     args = parser.parse_args()
     try:
@@ -307,6 +350,8 @@ def main() -> None:
             args.fixture,
             top_k=args.top_k,
         )
+        if args.audit_answers:
+            report["answers"] = audit_answers(args.root, args.fixture, args.top_k)
         if args.baseline:
             previous = json.loads(args.baseline.read_text(encoding="utf-8-sig"))
             report["comparison"] = compare_reports(previous, report)
@@ -314,7 +359,7 @@ def main() -> None:
         print(f"错误: {exc}", file=sys.stderr)
         raise SystemExit(1) from exc
     print(json.dumps(report, ensure_ascii=False, indent=2))
-    if args.baseline and report["comparison"]["losses"]:
+    if (args.baseline and report["comparison"]["losses"]) or (args.audit_answers and report["answers"]["failures"]):
         raise SystemExit(2)
 
 

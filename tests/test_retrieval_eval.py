@@ -22,6 +22,15 @@ def _write_fixture(root: Path, cases: list[dict]) -> Path:
 
 
 class RetrievalEvaluationTests(unittest.TestCase):
+    def test_expanded_fixture_retains_original_questions_and_evidence(self):
+        root = Path(__file__).parent / "fixtures"
+        original = json.loads((root / "part5_retrieval_eval.json").read_text(encoding="utf8"))
+        expanded = json.loads((root / "part5_100.json").read_text(encoding="utf8"))
+        self.assertEqual(len(expanded), len({case["question"] for case in expanded}))
+        self.assertGreaterEqual(len(expanded), 100)
+        for old, new in zip(original, expanded):
+            self.assertEqual(old, {k: v for k, v in new.items() if k != "topic"})
+
     def test_per_case_losses_and_incompatible_source(self):
         from copy import deepcopy
         baseline = json.loads((Path(__file__).resolve().parents[1] / "evaluations/part5-fts.json").read_text(encoding="utf8"))

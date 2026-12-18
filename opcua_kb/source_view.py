@@ -19,8 +19,6 @@ _DOC = "OPC-10000-5"
 _SECTION = re.compile(r"^(?:\d+(?:\.\d+)*|Annex [A-Z]|[A-Z](?:\.\d+)+)$")
 _TABLE = re.compile(r"^(?:\d+|[A-Z]\.\d+)$")
 _LINES = re.compile(r"^(\d+)-(\d+)$")
-_WIKI_LABEL = re.compile(r"^\[W\d*\]$", re.IGNORECASE)
-_UNSET: Any = object()
 
 
 class SourceViewError(Exception):
@@ -98,48 +96,9 @@ class SourceView:
         retrieved = result.get("retrieved")
         citations = result.get("citations")
 
-        grouped_legacy: dict[str, list[dict[str, Any]]] = {}
-        ungrouped_legacy: list[dict[str, Any]] = []
-        for collection in (retrieved, citations):
-            if not isinstance(collection, list):
-                continue
-            for record in collection:
-                if not isinstance(record, dict) or not _is_legacy_wiki_record(record):
-                    continue
-                rec_id = _legacy_group_id(record)
-                if rec_id:
-                    grouped_legacy.setdefault(rec_id, []).append(record)
-                else:
-                    ungrouped_legacy.append(record)
-
-        resolved_legacy_groups: dict[str, dict[str, Any]] = {}
-        resolved_ungrouped: dict[int, dict[str, Any]] = {}
-        if grouped_legacy or ungrouped_legacy:
-            manifest = self._manifest()
-            for rec_id, records in grouped_legacy.items():
-                resolved_legacy_groups[rec_id] = self._resolve_legacy_wiki_group(
-                    records, manifest=manifest
-                )
-            for record in ungrouped_legacy:
-                resolved_ungrouped[id(record)] = self._resolve_legacy_wiki_group(
-                    [record], manifest=manifest
-                )
-
         if isinstance(retrieved, list):
             for item in retrieved:
                 if not isinstance(item, dict):
-                    continue
-                if _is_legacy_wiki_record(item):
-                    rec_id = _legacy_group_id(item)
-                    resolved = (
-                        resolved_legacy_groups[rec_id]
-                        if rec_id
-                        else resolved_ungrouped[id(item)]
-                    )
-                    legacy = _copy_legacy_source(resolved)
-                    item["source"] = legacy
-                    if rec_id:
-                        sources_by_id[rec_id] = legacy
                     continue
                 try:
                     source = self.source_for_retrieved(item)
@@ -155,15 +114,6 @@ class SourceView:
             for citation in citations:
                 if not isinstance(citation, dict):
                     continue
-                if _is_legacy_wiki_record(citation):
-                    rec_id = _legacy_group_id(citation)
-                    resolved = (
-                        resolved_legacy_groups[rec_id]
-                        if rec_id
-                        else resolved_ungrouped[id(citation)]
-                    )
-                    citation["source"] = _copy_legacy_source(resolved)
-                    continue
                 try:
                     source = sources_by_id.get(str(citation.get("id") or ""))
                     if source is None:
@@ -175,8 +125,6 @@ class SourceView:
         return result
 
     def source_for_retrieved(self, item: dict[str, Any]) -> dict[str, Any] | None:
-        if _is_legacy_wiki_record(item):
-            return self._legacy_wiki_source(item)
         provenance = item.get("provenance")
         record_id = str(item.get("id") or "")
         record_type = str(item.get("type") or "") or _infer_record_type(record_id)
@@ -197,8 +145,6 @@ class SourceView:
         )
 
     def source_for_citation(self, citation: dict[str, Any]) -> dict[str, Any] | None:
-        if _is_legacy_wiki_record(citation):
-            return self._legacy_wiki_source(citation)
         provenance = citation.get("provenance")
         record_id = str(citation.get("id") or "")
         if isinstance(provenance, dict):
@@ -634,187 +580,9 @@ class SourceView:
         record = records.get(record_id)
         return record if isinstance(record, dict) else None
 
-    def _legacy_wiki_source(
-        self,
-        record: dict[str, Any],
-        *,
-        fallback: dict[str, Any] | None = None,
-    ) -> dict[str, Any]:
-        """Build a read-only historical marker for retired Wiki citations."""
-
-        records = [record]
-        if isinstance(fallback, dict):
-            records.append({"source": fallback})
-        return self._resolve_legacy_wiki_group(records)
-
-    def _resolve_legacy_wiki_group(
-        self,
-        records: list[dict[str, Any]],
-        *,
-        manifest: Any = _UNSET,
-    ) -> dict[str, Any]:
-        """Resolve all occurrences of one legacy Wiki record before exposing links."""
-
-        if manifest is _UNSET:
-            manifest = self._manifest()
-
-        spec_path = ""
-        manifest_version = ""
-        actual_sha256 = ""
-        file_matches_manifest = False
-        total_lines = 0
-        if isinstance(manifest, dict):
-            spec_path = str(manifest.get("path") or "")
-            manifest_version = str(manifest.get("version") or "")
-            actual_sha256 = str(manifest.get("actual_sha256") or "")
-            file_matches_manifest = bool(manifest.get("file_matches_manifest"))
-            lines = manifest.get("lines")
-            if isinstance(lines, list):
-                total_lines = len(lines)
-
-        paths: set[str] = set()
-        explicit_versions: set[str] = set()
-        explicit_shas: set[str] = set()
-        raw_locations: list[Any] = []
-
-        for record in records:
-            source = record.get("source") if isinstance(record.get("source"), dict) else {}
-            provenance = (
-                record.get("provenance") if isinstance(record.get("provenance"), dict) else {}
-            )
-            for candidate in (source.get("path"), provenance.get("path")):
-                if isinstance(candidate, str) and candidate.strip():
-                    paths.add(candidate.strip().replace("\\", "/"))
-            for candidate in (
-                source.get("version"),
-                provenance.get("source_version"),
-                provenance.get("version"),
-            ):
-                if isinstance(candidate, str) and candidate.strip():
-                    explicit_versions.add(candidate.strip())
-            for candidate in (
-                source.get("spec_sha256"),
-                source.get("source_sha256"),
-                source.get("sha256"),
-                provenance.get("source_sha256"),
-                provenance.get("sha256"),
-            ):
-                if isinstance(candidate, str) and candidate.strip():
-                    explicit_shas.add(candidate.strip())
-            if isinstance(source.get("locations"), list):
-                raw_locations.extend(source["locations"])
-            if isinstance(provenance.get("sources"), list):
-                raw_locations.extend(provenance["sources"])
-
-        wiki_path = sorted(paths)[0] if paths else ""
-        has_version = bool(explicit_versions)
-        has_sha = bool(explicit_shas)
-        mismatched_versions = [
-            candidate
-            for candidate in sorted(explicit_versions)
-            if not manifest_version or candidate != manifest_version
-        ]
-        version_ok = not mismatched_versions
-        sha_ok = all(
-            bool(actual_sha256) and candidate.lower() == actual_sha256.lower()
-            for candidate in explicit_shas
-        )
-        rejected = (not file_matches_manifest) or (not version_ok) or (not sha_ok)
-        source_matches = (not rejected) and (has_version or has_sha)
-
-        if mismatched_versions:
-            version = mismatched_versions[0]
-        elif explicit_versions:
-            version = sorted(explicit_versions)[0]
-        else:
-            version = ""
-
-        locations: list[dict[str, Any]] = []
-        seen: set[tuple[str | None, str | None, int, int]] = set()
-        if source_matches and total_lines > 0 and spec_path:
-            for entry in raw_locations:
-                if not isinstance(entry, dict):
-                    continue
-                bounds = _line_range(entry)
-                if bounds is None and isinstance(entry.get("lines"), str):
-                    parts = entry["lines"].strip().split("-", 1)
-                    if len(parts) == 2 and parts[0].isdigit() and parts[1].isdigit():
-                        s, e = int(parts[0]), int(parts[1])
-                        if 1 <= s <= e:
-                            bounds = (s, e)
-                if bounds is None:
-                    continue
-                start_line, end_line = bounds
-                if start_line < 1 or end_line > total_lines:
-                    continue
-                section = str(entry["section"]).strip() if entry.get("section") else None
-                table = _clean_table(entry.get("table"))
-                key = (section, table, start_line, end_line)
-                if key in seen:
-                    continue
-                seen.add(key)
-                loc: dict[str, Any] = {"start_line": start_line, "end_line": end_line}
-                if section:
-                    loc["section"] = section
-                if table:
-                    loc["table"] = table
-                locations.append(loc)
-            locations.sort(
-                key=lambda loc: (
-                    loc["start_line"],
-                    loc["end_line"],
-                    loc.get("section") or "",
-                    loc.get("table") or "",
-                )
-            )
-
-        payload: dict[str, Any] = {
-            "kind": "legacy_wiki",
-            "path": wiki_path,
-            "version": version,
-            "status": "draft",
-            "locations": locations,
-        }
-        if locations and spec_path and actual_sha256:
-            payload["spec_path"] = spec_path
-            payload["spec_sha256"] = actual_sha256
-        return payload
-
     def _relationships(self) -> list[Any]:
         records = self._call_kb("all_relationships")
         return records if isinstance(records, list) else []
-
-
-def _legacy_group_id(record: dict[str, Any]) -> str:
-    raw_id = record.get("id")
-    if raw_id is None:
-        return ""
-    return str(raw_id).strip()
-
-
-def _copy_legacy_source(source: dict[str, Any]) -> dict[str, Any]:
-    copied = dict(source)
-    copied["locations"] = [dict(loc) for loc in source.get("locations") or []]
-    return copied
-
-
-def _is_legacy_wiki_record(record: dict[str, Any]) -> bool:
-    record_type = str(record.get("type") or "")
-    record_id = str(record.get("id") or "")
-    label = record.get("label")
-    source = record.get("source")
-    provenance = record.get("provenance")
-    if record_type == "wiki" or record_id.startswith("wiki:"):
-        return True
-    if isinstance(label, str) and _WIKI_LABEL.fullmatch(label.strip()):
-        return True
-    if isinstance(source, dict) and source.get("kind") in {"wiki", "legacy_wiki"}:
-        return True
-    if isinstance(provenance, dict):
-        path = provenance.get("path")
-        if isinstance(path, str) and path.strip().startswith("wiki/"):
-            return True
-    return False
 
 
 def _relationship_source_id(

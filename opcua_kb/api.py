@@ -11,7 +11,15 @@ from typing import Any
 
 from .graph import build_knowledge_graph
 
-_ENTITY_ALIASES = {"服务器状态数据类型": "ServerStatusDataType", "构建信息": "BuildInfo"}
+_ENTITY_ALIASES = {
+    "服务器状态数据类型": "ServerStatusDataType", "构建信息": "BuildInfo",
+    "服务器能力类型": "ServerCapabilitiesType", "服务器诊断类型": "ServerDiagnosticsType",
+    "操作限制类型": "OperationLimitsType", "服务器冗余类型": "ServerRedundancyType",
+    "命名空间元数据类型": "NamespaceMetadataType", "基础事件类型": "BaseEventType",
+    "审计事件类型": "AuditEventType", "服务计数器数据类型": "ServiceCounterDataType",
+    "会话安全诊断数据类型": "SessionSecurityDiagnosticsDataType",
+    "订阅诊断数据类型": "SubscriptionDiagnosticsDataType",
+}
 _QUERY_ALIASES = {
     **_ENTITY_ALIASES,
     "命名空间": "NamespaceArray namespace",
@@ -239,21 +247,21 @@ class KnowledgeBase:
                 results.append(_entity_result(entity))
 
         table_match = re.search(r"(?:Table|表)\s*(\d+|[A-Z]\.\d+)", query, re.IGNORECASE)
+        table_numbers = []
         if table_match:
-            table = self.table(table_match.group(1))
+            table_numbers.append(table_match.group(1))
+        elif re.search(r"字段|\bfields?\b", query, re.I):
+            table_numbers.extend(hit["table_number"].split(",")[0] for hit in results
+                                 if hit.get("kind") == "DataType" and hit.get("table_number"))
+        for number in dict.fromkeys(table_numbers):
+            table = self.table(number)
             if table:
-                results.append(
-                    {
-                        "type": "table",
-                        "id": table["id"],
-                        "title": table["caption"],
-                        "section": table["section"],
-                        "table_number": table["number"],
-                        "snippet": "\n".join(table.get("raw_lines", [])[:8]),
-                    }
-                )
+                results.append({"type": "table", "id": table["id"], "title": table["caption"],
+                                "section": table["section"], "table_number": table["number"],
+                                "snippet": "\n".join(table.get("raw_lines", [])[:8])})
 
         reference_query = re.sub(r"\bPart\s+\d+\b|第\s*\d+\s*部分", "", query, flags=re.IGNORECASE)
+        reference_query = re.sub(r"(?<![\d.])v?\d+\.\d{2}\.\d{2}(?!\d|\.\d)", "", reference_query)
         section_match = re.search(r"(?<![A-Za-z.])(\d+(?:\.\d+){0,5})(?![A-Za-z.])", reference_query)
         annex_match = _ANNEX_REFERENCE.search(query)
         if section_match or annex_match:
@@ -269,6 +277,11 @@ class KnowledgeBase:
                         "snippet": chapter.get("text", "")[:500],
                     }
                 )
+        # Explicit numeric references are more specific than incidental identifier tokens.
+        if table_match:
+            results.sort(key=lambda item: item["type"] != "table")
+        elif re.search(r"(?:Section|章节|第)\s*\d", reference_query, re.I) and not re.search(r"\btable\b|表格", query, re.I):
+            results.sort(key=lambda item: item["type"] != "chapter")
         return results
 
     def _resolve_entity_id(self, name: str) -> str | None:
@@ -658,8 +671,8 @@ def _norm(value: str) -> str:
 def _candidate_tokens(query: str) -> list[str]:
     """Extract likely OPC UA identifiers for exact lookup before FTS."""
 
-    tokens = re.findall(r"[A-Za-z_][A-Za-z0-9_]*(?:Type|DataType|ReferenceType)?", query)
-    return sorted(set(tokens), key=len, reverse=True)
+    tokens = re.findall(r"(?:[0-9]+)?[A-Za-z_][A-Za-z0-9_]*", query)
+    return sorted(dict.fromkeys(tokens), key=len, reverse=True)
 
 
 def _fts_query(query: str) -> str:

@@ -21,7 +21,8 @@ if __name__ == "__main__":
     args = parser.parse_args()
     if args.full:
         run("-m", "unittest", "discover", "-s", "tests", "-t", ".")
-        run("tools/check_wiki.py")
     elif not args.evaluation:
         run("-m", "unittest", "tests.test_api", "tests.test_retrieval", "tests.test_retrieval_eval")
     run("tools/evaluate_retrieval.py", "--baseline", "evaluations/part5-fts.json")
+    run("tools/evaluate_retrieval.py", "--fixture", "tests/fixtures/part5_100.json",
+        "--baseline", "evaluations/part5-100.json", "--audit-answers")

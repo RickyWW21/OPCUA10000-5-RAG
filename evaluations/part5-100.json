@@ -1,0 +1,2176 @@
+{
+  "doc": "OPC-10000-5",
+  "queries": 83,
+  "case_count": 100,
+  "hit_at_1": 1.0,
+  "hit_at_3": 1.0,
+  "recall_at_1": 0.8293172690763052,
+  "recall_at_3": 1.0,
+  "mrr": 1.0,
+  "latency_ms": 7.1900722891566256,
+  "requested_mode": "fts",
+  "actual_modes": [
+    "fts"
+  ],
+  "results": [
+    {
+      "question": "What is ServerType?",
+      "category": "positive",
+      "expected_ids": [
+        "ObjectType:ServerType"
+      ],
+      "retrieved_ids": [
+        "ObjectType:ServerType",
+        "table-16",
+        "chunk-table-16"
+      ],
+      "latency_ms": 23.273,
+      "requested_mode": "fts",
+      "actual_mode": "fts",
+      "top_k": 3,
+      "relationship_depth": 0,
+      "hit_at_1": 1,
+      "hit_at_3": 1,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "question": "ServerType components and properties",
+      "category": "positive",
+      "expected_ids": [
+        "ObjectType:ServerType"
+      ],
+      "retrieved_ids": [
+        "ObjectType:ServerType",
+        "sec-7.1",
+        "table-2"
+      ],
+      "latency_ms": 9.3,
+      "requested_mode": "fts",
+      "actual_mode": "fts",
+      "top_k": 3,
+      "relationship_depth": 0,
+      "hit_at_1": 1,
+      "hit_at_3": 1,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "question": "Table 9 ServerType definition",
+      "category": "positive",
+      "expected_ids": [
+        "table-9"
+      ],
+      "retrieved_ids": [
+        "table-9",
+        "ObjectType:ServerType",
+        "sec-9"
+      ],
+      "latency_ms": 5.623,
+      "requested_mode": "fts",
+      "actual_mode": "fts",
+      "top_k": 3,
+      "relationship_depth": 0,
+      "hit_at_1": 1,
+      "hit_at_3": 1,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "question": "Section 6.3.1 ServerType",
+      "category": "positive",
+      "expected_ids": [
+        "sec-6.3.1",
+        "ObjectType:ServerType"
+      ],
+      "retrieved_ids": [
+        "sec-6.3.1",
+        "ObjectType:ServerType",
+        "chunk-sec-4.1-001"
+      ],
+      "latency_ms": 4.611,
+      "requested_mode": "fts",
+      "actual_mode": "fts",
+      "top_k": 3,
+      "relationship_depth": 0,
+      "hit_at_1": 1,
+      "hit_at_3": 1,
+      "recall_at_1": 0.5,
+      "recall_at_3": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "question": "What is ServerStatusDataType?",
+      "category": "positive",
+      "expected_ids": [
+        "DataType:ServerStatusDataType"
+      ],
+      "retrieved_ids": [
+        "DataType:ServerStatusDataType",
+        "table-243",
+        "sec-12.10"
+      ],
+      "latency_ms": 6.103,
+      "requested_mode": "fts",
+      "actual_mode": "fts",
+      "top_k": 3,
+      "relationship_depth": 0,
+      "hit_at_1": 1,
+      "hit_at_3": 1,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "question": "What does ServerType define in its relationships?",
+      "category": "positive",
+      "expected_ids": [
+        "table-9",
+        "sec-6.3.1",
+        "ObjectType:ServerType"
+      ],
+      "retrieved_ids": [
+        "ObjectType:ServerType",
+        "sec-6.3.1",
+        "table-9"
+      ],
+      "latency_ms": 19.172,
+      "requested_mode": "fts",
+      "actual_mode": "fts",
+      "top_k": 3,
+      "relationship_depth": 1,
+      "hit_at_1": 1,
+      "hit_at_3": 1,
+      "recall_at_1": 0.3333333333333333,
+      "recall_at_3": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "question": "ServerType 包含哪些组件？",
+      "category": "positive",
+      "expected_ids": [
+        "ObjectType:ServerType"
+      ],
+      "retrieved_ids": [
+        "ObjectType:ServerType",
+        "sec-4.1",
+        "chunk-sec-4.1-001"
+      ],
+      "latency_ms": 2.932,
+      "requested_mode": "fts",
+      "actual_mode": "fts",
+      "top_k": 3,
+      "relationship_depth": 0,
+      "hit_at_1": 1,
+      "hit_at_3": 1,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "question": "ServerStatusDataType 的字段有哪些？",
+      "category": "positive",
+      "expected_ids": [
+        "DataType:ServerStatusDataType",
+        "table-242"
+      ],
+      "retrieved_ids": [
+        "DataType:ServerStatusDataType",
+        "table-242",
+        "table-243"
+      ],
+      "latency_ms": 2.362,
+      "requested_mode": "fts",
+      "actual_mode": "fts",
+      "top_k": 3,
+      "relationship_depth": 0,
+      "hit_at_1": 1,
+      "hit_at_3": 1,
+      "recall_at_1": 0.5,
+      "recall_at_3": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "question": "Table 242 ServerStatusDataType structure",
+      "category": "positive",
+      "expected_ids": [
+        "table-242"
+      ],
+      "retrieved_ids": [
+        "table-242",
+        "DataType:ServerStatusDataType",
+        "DataType:Structure"
+      ],
+      "latency_ms": 5.314,
+      "requested_mode": "fts",
+      "actual_mode": "fts",
+      "top_k": 3,
+      "relationship_depth": 0,
+      "hit_at_1": 1,
+      "hit_at_3": 1,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "question": "AuditSecurityEventType definition",
+      "category": "positive",
+      "expected_ids": [
+        "EventType:AuditSecurityEventType"
+      ],
+      "retrieved_ids": [
+        "EventType:AuditSecurityEventType",
+        "sec-6.4.4",
+        "chunk-sec-6.4.4-001"
+      ],
+      "latency_ms": 3.984,
+      "requested_mode": "fts",
+      "actual_mode": "fts",
+      "top_k": 3,
+      "relationship_depth": 0,
+      "hit_at_1": 1,
+      "hit_at_3": 1,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "question": "BuildInfo 数据类型包含哪些字段？",
+      "category": "positive",
+      "expected_ids": [
+        "DataType:BuildInfo"
+      ],
+      "retrieved_ids": [
+        "DataType:BuildInfo",
+        "table-230",
+        "sec-12.4"
+      ],
+      "latency_ms": 2.225,
+      "requested_mode": "fts",
+      "actual_mode": "fts",
+      "top_k": 3,
+      "relationship_depth": 0,
+      "hit_at_1": 1,
+      "hit_at_3": 1,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "question": "What is the scope of Part 5?",
+      "category": "positive",
+      "expected_ids": [
+        "sec-1"
+      ],
+      "retrieved_ids": [
+        "sec-1",
+        "chunk-sec-1-001",
+        "sec-2"
+      ],
+      "latency_ms": 12.547,
+      "requested_mode": "fts",
+      "actual_mode": "fts",
+      "top_k": 3,
+      "relationship_depth": 0,
+      "hit_at_1": 1,
+      "hit_at_3": 1,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "question": "Which DataType contains productName and softwareVersion?",
+      "category": "positive",
+      "expected_ids": [
+        "DataType:BuildInfo"
+      ],
+      "retrieved_ids": [
+        "DataType:BuildInfo",
+        "table-230",
+        "sec-12.4"
+      ],
+      "latency_ms": 9.675,
+      "requested_mode": "fts",
+      "actual_mode": "fts",
+      "top_k": 3,
+      "relationship_depth": 0,
+      "hit_at_1": 1,
+      "hit_at_3": 1,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "question": "What structure carries the server's currentTime and shutdownReason?",
+      "category": "positive",
+      "expected_ids": [
+        "DataType:ServerStatusDataType"
+      ],
+      "retrieved_ids": [
+        "DataType:ServerStatusDataType",
+        "DataType:Structure",
+        "Object:Server Object"
+      ],
+      "latency_ms": 19.242,
+      "requested_mode": "fts",
+      "actual_mode": "fts",
+      "top_k": 3,
+      "relationship_depth": 0,
+      "hit_at_1": 1,
+      "hit_at_3": 1,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "question": "ServerType 与 Table 9 的定义",
+      "category": "positive",
+      "expected_ids": [
+        "ObjectType:ServerType",
+        "table-9"
+      ],
+      "retrieved_ids": [
+        "table-9",
+        "ObjectType:ServerType",
+        "sec-9"
+      ],
+      "latency_ms": 12.286,
+      "requested_mode": "fts",
+      "actual_mode": "fts",
+      "top_k": 3,
+      "relationship_depth": 0,
+      "hit_at_1": 1,
+      "hit_at_3": 1,
+      "recall_at_1": 0.5,
+      "recall_at_3": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "question": "Section 12.10 ServerStatusDataType",
+      "category": "positive",
+      "expected_ids": [
+        "sec-12.10",
+        "DataType:ServerStatusDataType"
+      ],
+      "retrieved_ids": [
+        "sec-12.10",
+        "DataType:ServerStatusDataType",
+        "table-243"
+      ],
+      "latency_ms": 6.303,
+      "requested_mode": "fts",
+      "actual_mode": "fts",
+      "top_k": 3,
+      "relationship_depth": 0,
+      "hit_at_1": 1,
+      "hit_at_3": 1,
+      "recall_at_1": 0.5,
+      "recall_at_3": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "question": "服务器状态数据类型包含哪些字段？",
+      "category": "positive",
+      "expected_ids": [
+        "DataType:ServerStatusDataType"
+      ],
+      "retrieved_ids": [
+        "DataType:ServerStatusDataType",
+        "table-242",
+        "table-243"
+      ],
+      "latency_ms": 2.435,
+      "requested_mode": "fts",
+      "actual_mode": "fts",
+      "top_k": 3,
+      "relationship_depth": 0,
+      "hit_at_1": 1,
+      "hit_at_3": 1,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "question": "What does BaseObjectType define?",
+      "category": "positive",
+      "expected_ids": [
+        "ObjectType:BaseObjectType"
+      ],
+      "retrieved_ids": [
+        "ObjectType:BaseObjectType",
+        "sec-6.3.6",
+        "chunk-sec-6.3.6-001"
+      ],
+      "latency_ms": 4.683,
+      "requested_mode": "fts",
+      "actual_mode": "fts",
+      "top_k": 3,
+      "relationship_depth": 0,
+      "hit_at_1": 1,
+      "hit_at_3": 1,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "question": "List the properties of ServerCapabilitiesType.",
+      "category": "positive",
+      "expected_ids": [
+        "ObjectType:ServerCapabilitiesType"
+      ],
+      "retrieved_ids": [
+        "ObjectType:ServerCapabilitiesType",
+        "table-41",
+        "chunk-table-41"
+      ],
+      "latency_ms": 8.415,
+      "requested_mode": "fts",
+      "actual_mode": "fts",
+      "top_k": 3,
+      "relationship_depth": 0,
+      "hit_at_1": 1,
+      "hit_at_3": 1,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "question": "Explain ServerDiagnosticsType.",
+      "category": "positive",
+      "expected_ids": [
+        "ObjectType:ServerDiagnosticsType"
+      ],
+      "retrieved_ids": [
+        "ObjectType:ServerDiagnosticsType",
+        "sec-6.3.3",
+        "chunk-sec-6.3.3-001"
+      ],
+      "latency_ms": 2.715,
+      "requested_mode": "fts",
+      "actual_mode": "fts",
+      "top_k": 3,
+      "relationship_depth": 0,
+      "hit_at_1": 1,
+      "hit_at_3": 1,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "question": "What is VendorServerInfoType used for?",
+      "category": "positive",
+      "expected_ids": [
+        "ObjectType:VendorServerInfoType"
+      ],
+      "retrieved_ids": [
+        "ObjectType:VendorServerInfoType",
+        "chunk-sec-6.3.6-001",
+        "sec-6.3.6"
+      ],
+      "latency_ms": 7.666,
+      "requested_mode": "fts",
+      "actual_mode": "fts",
+      "top_k": 3,
+      "relationship_depth": 0,
+      "hit_at_1": 1,
+      "hit_at_3": 1,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "question": "OperationLimitsType",
+      "category": "positive",
+      "expected_ids": [
+        "ObjectType:OperationLimitsType"
+      ],
+      "retrieved_ids": [
+        "ObjectType:OperationLimitsType",
+        "sec-6.3.11",
+        "chunk-sec-6.3.11-001"
+      ],
+      "latency_ms": 1.306,
+      "requested_mode": "fts",
+      "actual_mode": "fts",
+      "top_k": 3,
+      "relationship_depth": 0,
+      "hit_at_1": 1,
+      "hit_at_3": 1,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "question": "Is FolderType abstract?",
+      "category": "positive",
+      "expected_ids": [
+        "ObjectType:FolderType"
+      ],
+      "retrieved_ids": [
+        "ObjectType:FolderType",
+        "sec-6.6",
+        "chunk-sec-6.6-001"
+      ],
+      "latency_ms": 5.077,
+      "requested_mode": "fts",
+      "actual_mode": "fts",
+      "top_k": 3,
+      "relationship_depth": 0,
+      "hit_at_1": 1,
+      "hit_at_3": 1,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "question": "What is the BaseEventType event definition?",
+      "category": "positive",
+      "expected_ids": [
+        "EventType:BaseEventType"
+      ],
+      "retrieved_ids": [
+        "EventType:BaseEventType",
+        "chunk-sec-6.4.2-001",
+        "table-59"
+      ],
+      "latency_ms": 10.34,
+      "requested_mode": "fts",
+      "actual_mode": "fts",
+      "top_k": 3,
+      "relationship_depth": 0,
+      "hit_at_1": 1,
+      "hit_at_3": 1,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "question": "AuditSessionEventType",
+      "category": "positive",
+      "expected_ids": [
+        "EventType:AuditSessionEventType"
+      ],
+      "retrieved_ids": [
+        "EventType:AuditSessionEventType",
+        "sec-6.4.7",
+        "chunk-sec-6.4.7-001"
+      ],
+      "latency_ms": 1.323,
+      "requested_mode": "fts",
+      "actual_mode": "fts",
+      "top_k": 3,
+      "relationship_depth": 0,
+      "hit_at_1": 1,
+      "hit_at_3": 1,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "question": "What is a ServiceCounterDataType?",
+      "category": "positive",
+      "expected_ids": [
+        "DataType:ServiceCounterDataType"
+      ],
+      "retrieved_ids": [
+        "DataType:ServiceCounterDataType",
+        "table-84",
+        "chunk-table-84"
+      ],
+      "latency_ms": 8.627,
+      "requested_mode": "fts",
+      "actual_mode": "fts",
+      "top_k": 3,
+      "relationship_depth": 0,
+      "hit_at_1": 1,
+      "hit_at_3": 1,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "question": "Describe NamespaceMetadataType.",
+      "category": "positive",
+      "expected_ids": [
+        "ObjectType:NamespaceMetadataType"
+      ],
+      "retrieved_ids": [
+        "ObjectType:NamespaceMetadataType",
+        "sec-6.3.14",
+        "chunk-sec-6.3.14-001"
+      ],
+      "latency_ms": 4.257,
+      "requested_mode": "fts",
+      "actual_mode": "fts",
+      "top_k": 3,
+      "relationship_depth": 0,
+      "hit_at_1": 1,
+      "hit_at_3": 1,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "question": "What is the structure of PortableNodeId?",
+      "category": "positive",
+      "expected_ids": [
+        "DataType:PortableNodeId"
+      ],
+      "retrieved_ids": [
+        "DataType:PortableNodeId",
+        "DataType:Structure",
+        "sec-12.38"
+      ],
+      "latency_ms": 8.492,
+      "requested_mode": "fts",
+      "actual_mode": "fts",
+      "top_k": 3,
+      "relationship_depth": 0,
+      "hit_at_1": 1,
+      "hit_at_3": 1,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "question": "服务器能力类型有哪些属性？",
+      "category": "positive",
+      "expected_ids": [
+        "ObjectType:ServerCapabilitiesType"
+      ],
+      "retrieved_ids": [
+        "ObjectType:ServerCapabilitiesType",
+        "chunk-sec-6.3.2-001",
+        "sec-6.3.2"
+      ],
+      "latency_ms": 2.139,
+      "requested_mode": "fts",
+      "actual_mode": "fts",
+      "top_k": 3,
+      "relationship_depth": 0,
+      "hit_at_1": 1,
+      "hit_at_3": 1,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "question": "服务器诊断类型是如何定义的？",
+      "category": "positive",
+      "expected_ids": [
+        "ObjectType:ServerDiagnosticsType"
+      ],
+      "retrieved_ids": [
+        "ObjectType:ServerDiagnosticsType",
+        "sec-6.3.3",
+        "chunk-sec-6.3.3-001"
+      ],
+      "latency_ms": 2.204,
+      "requested_mode": "fts",
+      "actual_mode": "fts",
+      "top_k": 3,
+      "relationship_depth": 0,
+      "hit_at_1": 1,
+      "hit_at_3": 1,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "question": "操作限制类型中哪些限制是可选的？",
+      "category": "positive",
+      "expected_ids": [
+        "ObjectType:OperationLimitsType"
+      ],
+      "retrieved_ids": [
+        "ObjectType:OperationLimitsType",
+        "sec-6.3.11",
+        "chunk-sec-6.3.11-001"
+      ],
+      "latency_ms": 1.957,
+      "requested_mode": "fts",
+      "actual_mode": "fts",
+      "top_k": 3,
+      "relationship_depth": 0,
+      "hit_at_1": 1,
+      "hit_at_3": 1,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "question": "服务器冗余类型提供哪些信息？",
+      "category": "positive",
+      "expected_ids": [
+        "ObjectType:ServerRedundancyType"
+      ],
+      "retrieved_ids": [
+        "ObjectType:ServerRedundancyType",
+        "sec-6.3.7",
+        "chunk-sec-6.3.7-001"
+      ],
+      "latency_ms": 2.178,
+      "requested_mode": "fts",
+      "actual_mode": "fts",
+      "top_k": 3,
+      "relationship_depth": 0,
+      "hit_at_1": 1,
+      "hit_at_3": 1,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "question": "命名空间元数据类型包含哪些变量？",
+      "category": "positive",
+      "expected_ids": [
+        "ObjectType:NamespaceMetadataType"
+      ],
+      "retrieved_ids": [
+        "ObjectType:NamespaceMetadataType",
+        "table-23",
+        "chunk-table-23"
+      ],
+      "latency_ms": 4.031,
+      "requested_mode": "fts",
+      "actual_mode": "fts",
+      "top_k": 3,
+      "relationship_depth": 0,
+      "hit_at_1": 1,
+      "hit_at_3": 1,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "question": "基础事件类型的事件标识符是什么类型？",
+      "category": "positive",
+      "expected_ids": [
+        "EventType:BaseEventType"
+      ],
+      "retrieved_ids": [
+        "EventType:BaseEventType",
+        "table-52",
+        "chunk-table-52"
+      ],
+      "latency_ms": 2.444,
+      "requested_mode": "fts",
+      "actual_mode": "fts",
+      "top_k": 3,
+      "relationship_depth": 0,
+      "hit_at_1": 1,
+      "hit_at_3": 1,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "question": "审计事件类型包含哪些字段？",
+      "category": "positive",
+      "expected_ids": [
+        "EventType:AuditEventType"
+      ],
+      "retrieved_ids": [
+        "EventType:AuditEventType",
+        "table-27",
+        "chunk-table-27"
+      ],
+      "latency_ms": 1.967,
+      "requested_mode": "fts",
+      "actual_mode": "fts",
+      "top_k": 3,
+      "relationship_depth": 0,
+      "hit_at_1": 1,
+      "hit_at_3": 1,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "question": "服务计数器数据类型如何表示错误次数？",
+      "category": "positive",
+      "expected_ids": [
+        "DataType:ServiceCounterDataType"
+      ],
+      "retrieved_ids": [
+        "DataType:ServiceCounterDataType",
+        "table-84",
+        "chunk-table-84"
+      ],
+      "latency_ms": 1.949,
+      "requested_mode": "fts",
+      "actual_mode": "fts",
+      "top_k": 3,
+      "relationship_depth": 0,
+      "hit_at_1": 1,
+      "hit_at_3": 1,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "question": "会话安全诊断数据类型如何描述用户身份？",
+      "category": "positive",
+      "expected_ids": [
+        "DataType:SessionSecurityDiagnosticsDataType"
+      ],
+      "retrieved_ids": [
+        "DataType:SessionSecurityDiagnosticsDataType",
+        "sec-12.12",
+        "chunk-sec-12.12-001"
+      ],
+      "latency_ms": 3.784,
+      "requested_mode": "fts",
+      "actual_mode": "fts",
+      "top_k": 3,
+      "relationship_depth": 0,
+      "hit_at_1": 1,
+      "hit_at_3": 1,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "question": "订阅诊断数据类型是否包含发布间隔？",
+      "category": "positive",
+      "expected_ids": [
+        "DataType:SubscriptionDiagnosticsDataType"
+      ],
+      "retrieved_ids": [
+        "DataType:SubscriptionDiagnosticsDataType",
+        "table-112",
+        "chunk-table-112"
+      ],
+      "latency_ms": 2.553,
+      "requested_mode": "fts",
+      "actual_mode": "fts",
+      "top_k": 3,
+      "relationship_depth": 0,
+      "hit_at_1": 1,
+      "hit_at_3": 1,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "question": "构建信息中有哪些版本字段？",
+      "category": "positive",
+      "expected_ids": [
+        "DataType:BuildInfo"
+      ],
+      "retrieved_ids": [
+        "DataType:BuildInfo",
+        "table-230",
+        "sec-12.4"
+      ],
+      "latency_ms": 1.997,
+      "requested_mode": "fts",
+      "actual_mode": "fts",
+      "top_k": 3,
+      "relationship_depth": 0,
+      "hit_at_1": 1,
+      "hit_at_3": 1,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "question": "What structure combines serverId, serviceLevel and serverState?",
+      "category": "positive",
+      "expected_ids": [
+        "DataType:RedundantServerDataType"
+      ],
+      "retrieved_ids": [
+        "DataType:RedundantServerDataType",
+        "DataType:ServerState",
+        "DataType:Structure"
+      ],
+      "latency_ms": 8.908,
+      "requested_mode": "fts",
+      "actual_mode": "fts",
+      "top_k": 3,
+      "relationship_depth": 0,
+      "hit_at_1": 1,
+      "hit_at_3": 1,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "question": "Which data type records samplingInterval and disabledMonitoredItemCount?",
+      "category": "positive",
+      "expected_ids": [
+        "DataType:SamplingIntervalDiagnosticsDataType"
+      ],
+      "retrieved_ids": [
+        "DataType:SamplingIntervalDiagnosticsDataType",
+        "table-238",
+        "chunk-table-238"
+      ],
+      "latency_ms": 9.144,
+      "requested_mode": "fts",
+      "actual_mode": "fts",
+      "top_k": 3,
+      "relationship_depth": 0,
+      "hit_at_1": 1,
+      "hit_at_3": 1,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "question": "Where are serverViewCount and cumulatedSessionCount declared together?",
+      "category": "positive",
+      "expected_ids": [
+        "DataType:ServerDiagnosticsSummaryDataType"
+      ],
+      "retrieved_ids": [
+        "DataType:ServerDiagnosticsSummaryDataType",
+        "table-78",
+        "chunk-table-78"
+      ],
+      "latency_ms": 8.565,
+      "requested_mode": "fts",
+      "actual_mode": "fts",
+      "top_k": 3,
+      "relationship_depth": 0,
+      "hit_at_1": 1,
+      "hit_at_3": 1,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "question": "哪个结构同时包含 sessionName 和 actualSessionTimeout？",
+      "category": "positive",
+      "expected_ids": [
+        "DataType:SessionDiagnosticsDataType"
+      ],
+      "retrieved_ids": [
+        "DataType:SessionDiagnosticsDataType",
+        "table-84",
+        "chunk-table-84"
+      ],
+      "latency_ms": 3.368,
+      "requested_mode": "fts",
+      "actual_mode": "fts",
+      "top_k": 3,
+      "relationship_depth": 0,
+      "hit_at_1": 1,
+      "hit_at_3": 1,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "question": "What contains clientUserIdHistory and authenticationMechanism?",
+      "category": "positive",
+      "expected_ids": [
+        "DataType:SessionSecurityDiagnosticsDataType"
+      ],
+      "retrieved_ids": [
+        "DataType:SessionSecurityDiagnosticsDataType",
+        "table-86",
+        "chunk-table-86"
+      ],
+      "latency_ms": 6.738,
+      "requested_mode": "fts",
+      "actual_mode": "fts",
+      "top_k": 3,
+      "relationship_depth": 0,
+      "hit_at_1": 1,
+      "hit_at_3": 1,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "question": "Which structure defines totalCount and errorCount?",
+      "category": "positive",
+      "expected_ids": [
+        "DataType:ServiceCounterDataType"
+      ],
+      "retrieved_ids": [
+        "DataType:ServiceCounterDataType",
+        "DataType:Structure",
+        "table-248"
+      ],
+      "latency_ms": 6.976,
+      "requested_mode": "fts",
+      "actual_mode": "fts",
+      "top_k": 3,
+      "relationship_depth": 0,
+      "hit_at_1": 1,
+      "hit_at_3": 1,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "question": "Where do statusCode and diagnosticInfo appear together?",
+      "category": "positive",
+      "expected_ids": [
+        "DataType:StatusResult"
+      ],
+      "retrieved_ids": [
+        "DataType:StatusResult",
+        "DataType:DiagnosticInfo",
+        "DataType:StatusCode"
+      ],
+      "latency_ms": 7.581,
+      "requested_mode": "fts",
+      "actual_mode": "fts",
+      "top_k": 3,
+      "relationship_depth": 0,
+      "hit_at_1": 1,
+      "hit_at_3": 1,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "question": "Which type has subscriptionId and maxKeepAliveCount?",
+      "category": "positive",
+      "expected_ids": [
+        "DataType:SubscriptionDiagnosticsDataType"
+      ],
+      "retrieved_ids": [
+        "DataType:SubscriptionDiagnosticsDataType",
+        "table-252",
+        "chunk-table-252"
+      ],
+      "latency_ms": 8.582,
+      "requested_mode": "fts",
+      "actual_mode": "fts",
+      "top_k": 3,
+      "relationship_depth": 0,
+      "hit_at_1": 1,
+      "hit_at_3": 1,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "question": "Which structure describes networkPaths and serverUri?",
+      "category": "positive",
+      "expected_ids": [
+        "DataType:NetworkGroupDataType"
+      ],
+      "retrieved_ids": [
+        "DataType:NetworkGroupDataType",
+        "DataType:Structure",
+        "table-19"
+      ],
+      "latency_ms": 7.822,
+      "requested_mode": "fts",
+      "actual_mode": "fts",
+      "top_k": 3,
+      "relationship_depth": 0,
+      "hit_at_1": 1,
+      "hit_at_3": 1,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "question": "什么数据类型同时包含 structureDataTypes 和 enumDataTypes？",
+      "category": "positive",
+      "expected_ids": [
+        "DataType:DataTypeSchemaHeader"
+      ],
+      "retrieved_ids": [
+        "DataType:DataTypeSchemaHeader",
+        "table-293",
+        "chunk-table-293"
+      ],
+      "latency_ms": 3.153,
+      "requested_mode": "fts",
+      "actual_mode": "fts",
+      "top_k": 3,
+      "relationship_depth": 0,
+      "hit_at_1": 1,
+      "hit_at_3": 1,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "question": "Which structure holds schemaLocation, fileHeader and body?",
+      "category": "positive",
+      "expected_ids": [
+        "DataType:UABinaryFileDataType"
+      ],
+      "retrieved_ids": [
+        "DataType:UABinaryFileDataType",
+        "DataType:Structure",
+        "table-293"
+      ],
+      "latency_ms": 7.468,
+      "requested_mode": "fts",
+      "actual_mode": "fts",
+      "top_k": 3,
+      "relationship_depth": 0,
+      "hit_at_1": 1,
+      "hit_at_3": 1,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "question": "Which type combines CartesianCoordinates and Orientation?",
+      "category": "positive",
+      "expected_ids": [
+        "DataType:3DFrame"
+      ],
+      "retrieved_ids": [
+        "DataType:3DFrame",
+        "DataType:CartesianCoordinates",
+        "DataType:Orientation"
+      ],
+      "latency_ms": 5.97,
+      "requested_mode": "fts",
+      "actual_mode": "fts",
+      "top_k": 3,
+      "relationship_depth": 0,
+      "hit_at_1": 1,
+      "hit_at_3": 1,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "question": "Which structure uses namespaceUri and identifier?",
+      "category": "positive",
+      "expected_ids": [
+        "DataType:PortableNodeId"
+      ],
+      "retrieved_ids": [
+        "DataType:PortableNodeId",
+        "DataType:Structure",
+        "table-297"
+      ],
+      "latency_ms": 7.308,
+      "requested_mode": "fts",
+      "actual_mode": "fts",
+      "top_k": 3,
+      "relationship_depth": 0,
+      "hit_at_1": 1,
+      "hit_at_3": 1,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "question": "Table 20 OperationLimitsType mandatory or optional entries",
+      "category": "positive",
+      "expected_ids": [
+        "table-20"
+      ],
+      "retrieved_ids": [
+        "table-20",
+        "ObjectType:OperationLimitsType",
+        "ModellingRule:Mandatory"
+      ],
+      "latency_ms": 7.55,
+      "requested_mode": "fts",
+      "actual_mode": "fts",
+      "top_k": 3,
+      "relationship_depth": 0,
+      "hit_at_1": 1,
+      "hit_at_3": 1,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "question": "What is specified by Table 25 for BaseEventType?",
+      "category": "positive",
+      "expected_ids": [
+        "table-25"
+      ],
+      "retrieved_ids": [
+        "table-25",
+        "EventType:BaseEventType",
+        "chunk-sec-11.25-001"
+      ],
+      "latency_ms": 9.107,
+      "requested_mode": "fts",
+      "actual_mode": "fts",
+      "top_k": 3,
+      "relationship_depth": 0,
+      "hit_at_1": 1,
+      "hit_at_3": 1,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "question": "Section 6.3.13 NamespaceMetadataType",
+      "category": "positive",
+      "expected_ids": [
+        "sec-6.3.13"
+      ],
+      "retrieved_ids": [
+        "sec-6.3.13",
+        "ObjectType:NamespaceMetadataType",
+        "chunk-sec-6.3.14-001"
+      ],
+      "latency_ms": 4.64,
+      "requested_mode": "fts",
+      "actual_mode": "fts",
+      "top_k": 3,
+      "relationship_depth": 0,
+      "hit_at_1": 1,
+      "hit_at_3": 1,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "question": "表 248 中的服务计数器结构有哪些字段？",
+      "category": "positive",
+      "expected_ids": [
+        "table-248"
+      ],
+      "retrieved_ids": [
+        "table-248",
+        "chunk-table-248",
+        "sec-12.13"
+      ],
+      "latency_ms": 1.643,
+      "requested_mode": "fts",
+      "actual_mode": "fts",
+      "top_k": 3,
+      "relationship_depth": 0,
+      "hit_at_1": 1,
+      "hit_at_3": 1,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "question": "Section 12.22 RationalNumber",
+      "category": "positive",
+      "expected_ids": [
+        "sec-12.22"
+      ],
+      "retrieved_ids": [
+        "sec-12.22",
+        "DataType:RationalNumber",
+        "chunk-sec-12.22-001"
+      ],
+      "latency_ms": 3.863,
+      "requested_mode": "fts",
+      "actual_mode": "fts",
+      "top_k": 3,
+      "relationship_depth": 0,
+      "hit_at_1": 1,
+      "hit_at_3": 1,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "question": "Which table defines ServerCapabilitiesType in section 6.3.2?",
+      "category": "positive",
+      "expected_ids": [
+        "ObjectType:ServerCapabilitiesType",
+        "table-10"
+      ],
+      "retrieved_ids": [
+        "ObjectType:ServerCapabilitiesType",
+        "sec-6.3.2",
+        "table-10"
+      ],
+      "latency_ms": 9.922,
+      "requested_mode": "fts",
+      "actual_mode": "fts",
+      "top_k": 3,
+      "relationship_depth": 1,
+      "hit_at_1": 1,
+      "hit_at_3": 1,
+      "recall_at_1": 0.5,
+      "recall_at_3": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "question": "How does OperationLimitsType relate to Table 20?",
+      "category": "positive",
+      "expected_ids": [
+        "ObjectType:OperationLimitsType",
+        "table-20"
+      ],
+      "retrieved_ids": [
+        "table-20",
+        "ObjectType:OperationLimitsType",
+        "sec-6.3.11"
+      ],
+      "latency_ms": 8.165,
+      "requested_mode": "fts",
+      "actual_mode": "fts",
+      "top_k": 3,
+      "relationship_depth": 1,
+      "hit_at_1": 1,
+      "hit_at_3": 1,
+      "recall_at_1": 0.5,
+      "recall_at_3": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "question": "How is NamespaceMetadataType defined by Table 22?",
+      "category": "positive",
+      "expected_ids": [
+        "ObjectType:NamespaceMetadataType",
+        "table-22"
+      ],
+      "retrieved_ids": [
+        "table-22",
+        "ObjectType:NamespaceMetadataType",
+        "sec-6.3.13"
+      ],
+      "latency_ms": 9.872,
+      "requested_mode": "fts",
+      "actual_mode": "fts",
+      "top_k": 3,
+      "relationship_depth": 1,
+      "hit_at_1": 1,
+      "hit_at_3": 1,
+      "recall_at_1": 0.5,
+      "recall_at_3": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "question": "BaseEventType 在第 6.4.2 节如何定义？",
+      "category": "positive",
+      "expected_ids": [
+        "EventType:BaseEventType",
+        "sec-6.4.2"
+      ],
+      "retrieved_ids": [
+        "sec-6.4.2",
+        "EventType:BaseEventType",
+        "table-25"
+      ],
+      "latency_ms": 5.001,
+      "requested_mode": "fts",
+      "actual_mode": "fts",
+      "top_k": 3,
+      "relationship_depth": 1,
+      "hit_at_1": 1,
+      "hit_at_3": 1,
+      "recall_at_1": 0.5,
+      "recall_at_3": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "question": "How does AuditEventType relate to Table 26?",
+      "category": "positive",
+      "expected_ids": [
+        "EventType:AuditEventType",
+        "table-26"
+      ],
+      "retrieved_ids": [
+        "table-26",
+        "EventType:AuditEventType",
+        "sec-6.4.3"
+      ],
+      "latency_ms": 7.607,
+      "requested_mode": "fts",
+      "actual_mode": "fts",
+      "top_k": 3,
+      "relationship_depth": 1,
+      "hit_at_1": 1,
+      "hit_at_3": 1,
+      "recall_at_1": 0.5,
+      "recall_at_3": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "question": "Which fields of BuildInfo are described in Table 230?",
+      "category": "positive",
+      "expected_ids": [
+        "DataType:BuildInfo",
+        "table-230"
+      ],
+      "retrieved_ids": [
+        "table-230",
+        "DataType:BuildInfo",
+        "sec-12.4"
+      ],
+      "latency_ms": 13.815,
+      "requested_mode": "fts",
+      "actual_mode": "fts",
+      "top_k": 3,
+      "relationship_depth": 1,
+      "hit_at_1": 1,
+      "hit_at_3": 1,
+      "recall_at_1": 0.5,
+      "recall_at_3": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "question": "Where does Table 246 define SessionSecurityDiagnosticsDataType?",
+      "category": "positive",
+      "expected_ids": [
+        "DataType:SessionSecurityDiagnosticsDataType",
+        "table-246"
+      ],
+      "retrieved_ids": [
+        "table-246",
+        "DataType:SessionSecurityDiagnosticsDataType",
+        "sec-12.12"
+      ],
+      "latency_ms": 7.411,
+      "requested_mode": "fts",
+      "actual_mode": "fts",
+      "top_k": 3,
+      "relationship_depth": 1,
+      "hit_at_1": 1,
+      "hit_at_3": 1,
+      "recall_at_1": 0.5,
+      "recall_at_3": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "question": "What structure does Table 252 give for SubscriptionDiagnosticsDataType?",
+      "category": "positive",
+      "expected_ids": [
+        "DataType:SubscriptionDiagnosticsDataType",
+        "table-252"
+      ],
+      "retrieved_ids": [
+        "table-252",
+        "DataType:SubscriptionDiagnosticsDataType",
+        "sec-12.15"
+      ],
+      "latency_ms": 13.853,
+      "requested_mode": "fts",
+      "actual_mode": "fts",
+      "top_k": 3,
+      "relationship_depth": 1,
+      "hit_at_1": 1,
+      "hit_at_3": 1,
+      "recall_at_1": 0.5,
+      "recall_at_3": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "question": "How is BuildInfo used by ServerStatusDataType?",
+      "category": "positive",
+      "expected_ids": [
+        "DataType:BuildInfo",
+        "DataType:ServerStatusDataType"
+      ],
+      "retrieved_ids": [
+        "DataType:ServerStatusDataType",
+        "DataType:BuildInfo",
+        "sec-12.10"
+      ],
+      "latency_ms": 8.018,
+      "requested_mode": "fts",
+      "actual_mode": "fts",
+      "top_k": 3,
+      "relationship_depth": 0,
+      "hit_at_1": 1,
+      "hit_at_3": 1,
+      "recall_at_1": 0.5,
+      "recall_at_3": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "question": "Compare ServerRedundancyType and RedundancySupport.",
+      "category": "positive",
+      "expected_ids": [
+        "ObjectType:ServerRedundancyType",
+        "DataType:RedundancySupport"
+      ],
+      "retrieved_ids": [
+        "ObjectType:ServerRedundancyType",
+        "DataType:RedundancySupport",
+        "sec-6.3.7"
+      ],
+      "latency_ms": 5.043,
+      "requested_mode": "fts",
+      "actual_mode": "fts",
+      "top_k": 3,
+      "relationship_depth": 0,
+      "hit_at_1": 1,
+      "hit_at_3": 1,
+      "recall_at_1": 0.5,
+      "recall_at_3": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "question": "Explain the state field of ServerStatusDataType using ServerState.",
+      "category": "positive",
+      "expected_ids": [
+        "DataType:ServerStatusDataType",
+        "DataType:ServerState"
+      ],
+      "retrieved_ids": [
+        "DataType:ServerStatusDataType",
+        "DataType:ServerState",
+        "table-242"
+      ],
+      "latency_ms": 14.351,
+      "requested_mode": "fts",
+      "actual_mode": "fts",
+      "top_k": 3,
+      "relationship_depth": 0,
+      "hit_at_1": 1,
+      "hit_at_3": 1,
+      "recall_at_1": 0.5,
+      "recall_at_3": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "question": "How do ServerType and ServerCapabilitiesType describe capabilities?",
+      "category": "positive",
+      "expected_ids": [
+        "ObjectType:ServerType",
+        "ObjectType:ServerCapabilitiesType"
+      ],
+      "retrieved_ids": [
+        "ObjectType:ServerCapabilitiesType",
+        "ObjectType:ServerType",
+        "chunk-sec-8.3.2-001"
+      ],
+      "latency_ms": 8.503,
+      "requested_mode": "fts",
+      "actual_mode": "fts",
+      "top_k": 3,
+      "relationship_depth": 0,
+      "hit_at_1": 1,
+      "hit_at_3": 1,
+      "recall_at_1": 0.5,
+      "recall_at_3": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "question": "Compare session counters in ServerDiagnosticsSummaryDataType with SessionDiagnosticsDataType.",
+      "category": "positive",
+      "expected_ids": [
+        "DataType:ServerDiagnosticsSummaryDataType",
+        "DataType:SessionDiagnosticsDataType"
+      ],
+      "retrieved_ids": [
+        "DataType:ServerDiagnosticsSummaryDataType",
+        "DataType:SessionDiagnosticsDataType",
+        "table-12"
+      ],
+      "latency_ms": 8.925,
+      "requested_mode": "fts",
+      "actual_mode": "fts",
+      "top_k": 3,
+      "relationship_depth": 0,
+      "hit_at_1": 1,
+      "hit_at_3": 1,
+      "recall_at_1": 0.5,
+      "recall_at_3": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "question": "How does AuditSecurityEventType extend AuditEventType?",
+      "category": "positive",
+      "expected_ids": [
+        "EventType:AuditSecurityEventType",
+        "EventType:AuditEventType"
+      ],
+      "retrieved_ids": [
+        "EventType:AuditSecurityEventType",
+        "EventType:AuditEventType",
+        "sec-6.4.4"
+      ],
+      "latency_ms": 5.391,
+      "requested_mode": "fts",
+      "actual_mode": "fts",
+      "top_k": 3,
+      "relationship_depth": 0,
+      "hit_at_1": 1,
+      "hit_at_3": 1,
+      "recall_at_1": 0.5,
+      "recall_at_3": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "question": "Compare TransparentRedundancyType with NonTransparentRedundancyType.",
+      "category": "positive",
+      "expected_ids": [
+        "ObjectType:TransparentRedundancyType",
+        "ObjectType:NonTransparentRedundancyType"
+      ],
+      "retrieved_ids": [
+        "ObjectType:NonTransparentRedundancyType",
+        "ObjectType:TransparentRedundancyType",
+        "sec-6.3.8"
+      ],
+      "latency_ms": 4.675,
+      "requested_mode": "fts",
+      "actual_mode": "fts",
+      "top_k": 3,
+      "relationship_depth": 0,
+      "hit_at_1": 1,
+      "hit_at_3": 1,
+      "recall_at_1": 0.5,
+      "recall_at_3": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "question": "Describe the relationship between NamespacesType and NamespaceMetadataType.",
+      "category": "positive",
+      "expected_ids": [
+        "ObjectType:NamespacesType",
+        "ObjectType:NamespaceMetadataType"
+      ],
+      "retrieved_ids": [
+        "ObjectType:NamespaceMetadataType",
+        "ObjectType:NamespacesType",
+        "sec-6.3.14"
+      ],
+      "latency_ms": 11.961,
+      "requested_mode": "fts",
+      "actual_mode": "fts",
+      "top_k": 3,
+      "relationship_depth": 0,
+      "hit_at_1": 1,
+      "hit_at_3": 1,
+      "recall_at_1": 0.5,
+      "recall_at_3": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "question": "How do 3DFrame and 3DOrientation represent orientation?",
+      "category": "positive",
+      "expected_ids": [
+        "DataType:3DFrame",
+        "DataType:3DOrientation"
+      ],
+      "retrieved_ids": [
+        "DataType:3DOrientation",
+        "DataType:Orientation",
+        "DataType:3DFrame"
+      ],
+      "latency_ms": 6.011,
+      "requested_mode": "fts",
+      "actual_mode": "fts",
+      "top_k": 3,
+      "relationship_depth": 0,
+      "hit_at_1": 1,
+      "hit_at_3": 1,
+      "recall_at_1": 0.5,
+      "recall_at_3": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "question": "Explain OperationLimitsType in the context of ServerCapabilitiesType.",
+      "category": "positive",
+      "expected_ids": [
+        "ObjectType:OperationLimitsType",
+        "ObjectType:ServerCapabilitiesType"
+      ],
+      "retrieved_ids": [
+        "ObjectType:ServerCapabilitiesType",
+        "ObjectType:OperationLimitsType",
+        "chunk-sec-6.3.2-001"
+      ],
+      "latency_ms": 19.934,
+      "requested_mode": "fts",
+      "actual_mode": "fts",
+      "top_k": 3,
+      "relationship_depth": 0,
+      "hit_at_1": 1,
+      "hit_at_3": 1,
+      "recall_at_1": 0.5,
+      "recall_at_3": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "question": "Which fields distinguish SessionSecurityDiagnosticsDataType from SessionDiagnosticsDataType?",
+      "category": "positive",
+      "expected_ids": [
+        "DataType:SessionSecurityDiagnosticsDataType",
+        "DataType:SessionDiagnosticsDataType"
+      ],
+      "retrieved_ids": [
+        "DataType:SessionSecurityDiagnosticsDataType",
+        "DataType:SessionDiagnosticsDataType",
+        "table-246"
+      ],
+      "latency_ms": 7.101,
+      "requested_mode": "fts",
+      "actual_mode": "fts",
+      "top_k": 3,
+      "relationship_depth": 0,
+      "hit_at_1": 1,
+      "hit_at_3": 1,
+      "recall_at_1": 0.5,
+      "recall_at_3": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "question": "Compare RationalNumber and UnsignedRationalNumber representation.",
+      "category": "positive",
+      "expected_ids": [
+        "DataType:RationalNumber",
+        "DataType:UnsignedRationalNumber"
+      ],
+      "retrieved_ids": [
+        "DataType:UnsignedRationalNumber",
+        "DataType:RationalNumber",
+        "sec-12.40"
+      ],
+      "latency_ms": 5.941,
+      "requested_mode": "fts",
+      "actual_mode": "fts",
+      "top_k": 3,
+      "relationship_depth": 0,
+      "hit_at_1": 1,
+      "hit_at_3": 1,
+      "recall_at_1": 0.5,
+      "recall_at_3": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "question": "What distinguishes PortableQualifiedName from PortableNodeId?",
+      "category": "positive",
+      "expected_ids": [
+        "DataType:PortableQualifiedName",
+        "DataType:PortableNodeId"
+      ],
+      "retrieved_ids": [
+        "DataType:PortableQualifiedName",
+        "DataType:PortableNodeId",
+        "sec-12.37"
+      ],
+      "latency_ms": 5.034,
+      "requested_mode": "fts",
+      "actual_mode": "fts",
+      "top_k": 3,
+      "relationship_depth": 0,
+      "hit_at_1": 1,
+      "hit_at_3": 1,
+      "recall_at_1": 0.5,
+      "recall_at_3": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "question": "Does ServerState have the same meaning as ServerStatusDataType?",
+      "category": "positive",
+      "expected_ids": [
+        "DataType:ServerState",
+        "DataType:ServerStatusDataType"
+      ],
+      "retrieved_ids": [
+        "DataType:ServerStatusDataType",
+        "DataType:ServerState",
+        "sec-12.6"
+      ],
+      "latency_ms": 10.7,
+      "requested_mode": "fts",
+      "actual_mode": "fts",
+      "top_k": 3,
+      "relationship_depth": 0,
+      "hit_at_1": 1,
+      "hit_at_3": 1,
+      "recall_at_1": 0.5,
+      "recall_at_3": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "question": "How is AuditSessionEventType different from AuditSecurityEventType?",
+      "category": "positive",
+      "expected_ids": [
+        "EventType:AuditSessionEventType",
+        "EventType:AuditSecurityEventType"
+      ],
+      "retrieved_ids": [
+        "EventType:AuditSecurityEventType",
+        "EventType:AuditSessionEventType",
+        "sec-6.4.7"
+      ],
+      "latency_ms": 7.616,
+      "requested_mode": "fts",
+      "actual_mode": "fts",
+      "top_k": 3,
+      "relationship_depth": 0,
+      "hit_at_1": 1,
+      "hit_at_3": 1,
+      "recall_at_1": 0.5,
+      "recall_at_3": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "question": "In Part 5 v1.05.06 cite Table 242 for the shutdownReason field.",
+      "category": "positive",
+      "expected_ids": [
+        "table-242"
+      ],
+      "retrieved_ids": [
+        "table-242",
+        "chunk-table-242",
+        "DataType:ServerStatusDataType"
+      ],
+      "latency_ms": 13.84,
+      "requested_mode": "fts",
+      "actual_mode": "fts",
+      "top_k": 3,
+      "relationship_depth": 0,
+      "hit_at_1": 1,
+      "hit_at_3": 1,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "question": "请给出 1.05.06 中 BuildInfo 的定义章节 12.4。",
+      "category": "positive",
+      "expected_ids": [
+        "sec-12.4"
+      ],
+      "retrieved_ids": [
+        "sec-12.4",
+        "DataType:BuildInfo",
+        "table-76"
+      ],
+      "latency_ms": 5.18,
+      "requested_mode": "fts",
+      "actual_mode": "fts",
+      "top_k": 3,
+      "relationship_depth": 0,
+      "hit_at_1": 1,
+      "hit_at_3": 1,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "question": "Cite Table 230 in the current edition for softwareVersion.",
+      "category": "positive",
+      "expected_ids": [
+        "table-230"
+      ],
+      "retrieved_ids": [
+        "table-230",
+        "chunk-table-230",
+        "sec-12.4"
+      ],
+      "latency_ms": 17.029,
+      "requested_mode": "fts",
+      "actual_mode": "fts",
+      "top_k": 3,
+      "relationship_depth": 0,
+      "hit_at_1": 1,
+      "hit_at_3": 1,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "mrr": 1.0
+    }
+  ],
+  "diagnostics": {
+    "out_of_scope": {
+      "queries": 10,
+      "retrieved_nonempty": 6,
+      "results": [
+        {
+          "question": "What is the weather in Shanghai today?",
+          "category": "out_of_scope",
+          "expected_ids": [],
+          "retrieved_ids": [
+            "ObjectType:ServerRedundancyType",
+            "table-16",
+            "chunk-table-16"
+          ],
+          "latency_ms": 15.405,
+          "requested_mode": "fts",
+          "actual_mode": "fts",
+          "top_k": 3,
+          "relationship_depth": 0,
+          "retrieved_nonempty": true
+        },
+        {
+          "question": "Who won the 2022 FIFA World Cup?",
+          "category": "out_of_scope",
+          "expected_ids": [],
+          "retrieved_ids": [
+            "sec-7.16",
+            "chunk-sec-7.16-001",
+            "table-13"
+          ],
+          "latency_ms": 14.314,
+          "requested_mode": "fts",
+          "actual_mode": "fts",
+          "top_k": 3,
+          "relationship_depth": 0,
+          "retrieved_nonempty": true
+        },
+        {
+          "question": "今天香港的天气怎么样？",
+          "category": "out_of_scope",
+          "expected_ids": [],
+          "retrieved_ids": [],
+          "latency_ms": 1.448,
+          "requested_mode": "fts",
+          "actual_mode": "fts",
+          "top_k": 3,
+          "relationship_depth": 0,
+          "retrieved_nonempty": false
+        },
+        {
+          "question": "How do I bake sourdough bread?",
+          "category": "out_of_scope",
+          "expected_ids": [],
+          "retrieved_ids": [
+            "VariableType:PropertyType",
+            "table-313",
+            "chunk-table-313"
+          ],
+          "latency_ms": 6.586,
+          "requested_mode": "fts",
+          "actual_mode": "fts",
+          "top_k": 3,
+          "relationship_depth": 0,
+          "retrieved_nonempty": true
+        },
+        {
+          "question": "What is the capital of Canada?",
+          "category": "out_of_scope",
+          "expected_ids": [],
+          "retrieved_ids": [
+            "ObjectType:ServerRedundancyType",
+            "table-16",
+            "chunk-table-16"
+          ],
+          "latency_ms": 19.804,
+          "requested_mode": "fts",
+          "actual_mode": "fts",
+          "top_k": 3,
+          "relationship_depth": 0,
+          "retrieved_nonempty": true
+        },
+        {
+          "question": "帮我写一首关于春天的诗。",
+          "category": "out_of_scope",
+          "expected_ids": [],
+          "retrieved_ids": [],
+          "latency_ms": 1.656,
+          "requested_mode": "fts",
+          "actual_mode": "fts",
+          "top_k": 3,
+          "relationship_depth": 0,
+          "retrieved_nonempty": false
+        },
+        {
+          "question": "Who won the Olympic marathon in 2016?",
+          "category": "out_of_scope",
+          "expected_ids": [],
+          "retrieved_ids": [
+            "sec-7.16",
+            "chunk-sec-7.16-001",
+            "table-13"
+          ],
+          "latency_ms": 11.435,
+          "requested_mode": "fts",
+          "actual_mode": "fts",
+          "top_k": 3,
+          "relationship_depth": 0,
+          "retrieved_nonempty": true
+        },
+        {
+          "question": "明天北京到上海的航班有哪些？",
+          "category": "out_of_scope",
+          "expected_ids": [],
+          "retrieved_ids": [],
+          "latency_ms": 1.758,
+          "requested_mode": "fts",
+          "actual_mode": "fts",
+          "top_k": 3,
+          "relationship_depth": 0,
+          "retrieved_nonempty": false
+        },
+        {
+          "question": "How many moons does Mars have?",
+          "category": "out_of_scope",
+          "expected_ids": [],
+          "retrieved_ids": [
+            "chunk-sec-Annex-C-001",
+            "table-C.8",
+            "chunk-table-C.8"
+          ],
+          "latency_ms": 8.38,
+          "requested_mode": "fts",
+          "actual_mode": "fts",
+          "top_k": 3,
+          "relationship_depth": 0,
+          "retrieved_nonempty": true
+        },
+        {
+          "question": "请推荐一部科幻电影。",
+          "category": "out_of_scope",
+          "expected_ids": [],
+          "retrieved_ids": [],
+          "latency_ms": 1.406,
+          "requested_mode": "fts",
+          "actual_mode": "fts",
+          "top_k": 3,
+          "relationship_depth": 0,
+          "retrieved_nonempty": false
+        }
+      ]
+    },
+    "context_dependent": {
+      "queries": 5,
+      "retrieved_nonempty": 3,
+      "results": [
+        {
+          "question": "What is its data type?",
+          "category": "context_dependent",
+          "expected_ids": [],
+          "retrieved_ids": [
+            "ObjectType:ServerRedundancyType",
+            "chunk-sec-Annex-A-001",
+            "table-16"
+          ],
+          "latency_ms": 8.057,
+          "requested_mode": "fts",
+          "actual_mode": "fts",
+          "top_k": 3,
+          "relationship_depth": 0,
+          "retrieved_nonempty": true
+        },
+        {
+          "question": "How does that compare to the previous version?",
+          "category": "context_dependent",
+          "expected_ids": [],
+          "retrieved_ids": [
+            "chunk-sec-Annex-C-001",
+            "chunk-sec-6.3.13-001",
+            "sec-6.3.13"
+          ],
+          "latency_ms": 16.265,
+          "requested_mode": "fts",
+          "actual_mode": "fts",
+          "top_k": 3,
+          "relationship_depth": 0,
+          "retrieved_nonempty": true
+        },
+        {
+          "question": "它的默认值是多少？",
+          "category": "context_dependent",
+          "expected_ids": [],
+          "retrieved_ids": [],
+          "latency_ms": 1.214,
+          "requested_mode": "fts",
+          "actual_mode": "fts",
+          "top_k": 3,
+          "relationship_depth": 0,
+          "retrieved_nonempty": false
+        },
+        {
+          "question": "Which table defines it?",
+          "category": "context_dependent",
+          "expected_ids": [],
+          "retrieved_ids": [
+            "table-18",
+            "chunk-table-18",
+            "sec-6.3.9"
+          ],
+          "latency_ms": 7.016,
+          "requested_mode": "fts",
+          "actual_mode": "fts",
+          "top_k": 3,
+          "relationship_depth": 0,
+          "retrieved_nonempty": true
+        },
+        {
+          "question": "这个字段是必选的吗？",
+          "category": "context_dependent",
+          "expected_ids": [],
+          "retrieved_ids": [],
+          "latency_ms": 1.25,
+          "requested_mode": "fts",
+          "actual_mode": "fts",
+          "top_k": 3,
+          "relationship_depth": 0,
+          "retrieved_nonempty": false
+        }
+      ]
+    },
+    "insufficient_evidence": {
+      "queries": 2,
+      "retrieved_nonempty": 2,
+      "results": [
+        {
+          "question": "Compare the exact wording of Table 9 in 1.05.06 and 1.03.00.",
+          "category": "insufficient_evidence",
+          "expected_ids": [],
+          "retrieved_ids": [
+            "table-9",
+            "sec-9",
+            "table-51"
+          ],
+          "latency_ms": 15.144,
+          "requested_mode": "fts",
+          "actual_mode": "fts",
+          "top_k": 3,
+          "relationship_depth": 0,
+          "retrieved_nonempty": true
+        },
+        {
+          "question": "请逐字对比 1.05.06 和 1.04.00 中 ServerStatusDataType 的定义。",
+          "category": "insufficient_evidence",
+          "expected_ids": [],
+          "retrieved_ids": [
+            "DataType:ServerStatusDataType",
+            "table-76",
+            "chunk-table-76"
+          ],
+          "latency_ms": 3.855,
+          "requested_mode": "fts",
+          "actual_mode": "fts",
+          "top_k": 3,
+          "relationship_depth": 0,
+          "retrieved_nonempty": true
+        }
+      ]
+    }
+  },
+  "provenance": {
+    "fixture": {
+      "path": "D:\\Users\\admin\\My Document\\OPCUA10000-5\\tests\\fixtures\\part5_100.json",
+      "sha256": "48523c61fae826adcdaee928de1b00b9fe8b473f13d70f42a68ca5c53dc1a96d",
+      "case_count": 100,
+      "case_categories": {
+        "positive": 83,
+        "out_of_scope": 10,
+        "context_dependent": 5,
+        "insufficient_evidence": 2
+      }
+    },
+    "source": {
+      "manifest": "source\\source_manifest.json",
+      "available": true,
+      "doc": "OPC-10000-5",
+      "version": "1.05.06",
+      "sha256": "c8eca3199423cbe5746e6e0aa4782fb990494474668cc9f6b9000cb142aa42bf"
+    },
+    "retrieval": {
+      "requested_mode": "fts",
+      "parameters": {
+        "top_k": 3,
+        "relationship_depth_default": 0
+      }
+    },
+    "metrics": {
+      "hit_at_1": "any expected id in the first retrieved record",
+      "hit_at_3": "any expected id in the first three retrieved records",
+      "recall_at_1": "unique expected ids matched in first 1 / unique expected ids",
+      "recall_at_3": "unique expected ids matched in first 3 / unique expected ids",
+      "mrr": "reciprocal rank of the first matched expected id",
+      "latency_ms": "mean retrieval latency over positive cases",
+      "aggregates": "positive cases only; diagnostics are excluded"
+    }
+  }
+}
